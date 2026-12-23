@@ -121,3 +121,13 @@ def test_a_changed_file_is_noticed(city: FakeCity, tmp_path: Path) -> None:
     (folder / "permits" / "page-0001.csv.gz").write_bytes(gzip.compress(b"edited"))
     with pytest.raises(ExtractError, match="changed after it was downloaded"):
         verify_snapshot(folder)
+
+
+def test_a_new_day_gets_its_own_folder(city: FakeCity, tmp_path: Path) -> None:
+    tuesday = datetime(2026, 12, 22, 12, tzinfo=UTC)
+
+    first = extract(tmp_path, city, MONDAY)
+    second = extract(tmp_path, FakeCity(), tuesday)
+
+    assert first.folder != second.folder
+    assert first.folder.exists()

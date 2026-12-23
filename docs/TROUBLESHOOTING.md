@@ -10,6 +10,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-001](#e-001--ruff-e501-line-too-long) | `E501 Line too long` | ruff | 1 |
 | [E-002](#e-002--ruff-w292-no-newline-at-end-of-file) | `W292 No newline at end of file` | ruff | 1 |
 | [E-003](#e-003--pytest-permissionerror-on-its-temporary-folder) | `PermissionError: [WinError 5]` · `pytest-of-` | Windows / pytest | 3 |
+| [E-004](#e-004--syntaxerror-invalid-syntax-while-collecting-tests) | `SyntaxError: invalid syntax` · `1 error during collection` | Python / pytest | 3 |
 
 ## Already known from pyography
 
@@ -46,3 +47,13 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
   the normal account, probably because another program created it.
 - **Fix:** `--basetemp=.pytest_tmp` in `pyproject.toml` gives this project its own folder, which git ignores.
 - **Prevent:** already set for this project. Copy the setting into new projects on this computer.
+
+### E-004 · `SyntaxError: invalid syntax` while collecting tests
+- **Date / who:** 2026-12-22 · user · Step 3
+- **Symptom:** `SyntaxError: invalid syntax` pointing at `assert first.folder ____ second.folder`, then
+  `Interrupted: 1 error during collection`. No tests ran at all.
+- **Layer:** Python. It couldn't read the test file, so pytest had nothing to run.
+- **Cause:** a fill-in-the-blank `____` was still in the code. Python needs a real comparison there.
+- **Fix:** replace every `____` with real code, save, and run again.
+- **Prevent:** skip the long middle part of the message and read the last lines that start with `E`. They give the
+  file, the line number, and `^^^^` under the exact spot.

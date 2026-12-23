@@ -113,6 +113,10 @@ city calculates: permits by class, type and status all match. A second run downl
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-22:** added `test_a_new_day_gets_its_own_folder` from a fill-in-the-blank version. Result:
+> `13 passed`. On the way, a leftover `____` gave a `SyntaxError` (E-004), which was good practice in reading only the
+> lines that start with `E`. Also learned why `MONDAY` is in capitals (a shared constant) and `tuesday` isn't.
+
 ### Reference quiz: Step 3
 
 1. **How do we know the download is complete?**
