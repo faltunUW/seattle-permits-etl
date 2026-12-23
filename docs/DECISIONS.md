@@ -95,3 +95,29 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 ### D-21 · pandas to clean, Parquet to store (step 4, 2026-12-23)
 - **Decision:** pandas does the cleaning, and pyarrow writes a Parquet file with a fixed type for every column.
 - **Why:** A CSV forgets types, so every reader has to guess again. Parquet remembers that a zip code is text.
+
+### D-22 · Five more problem flags (step 5, 2026-12-23)
+- **Decision:** The user approved five flags on top of the four from Q4: issued before applied, completed before
+  issued, negative days, invalid zip code, and cost over $1 billion.
+- **Why:** Each one can spoil a result, such as an average review time. A flag deletes nothing and is easy to ignore.
+- **Negative days** looks at all five day columns, not only the total: 1,560 permits instead of 83.
+
+### D-23 · "Outside Seattle" means more than 300 meters from every neighborhood (step 5, 2026-12-23)
+- **Decision:** A permit just outside the shapes has an empty neighborhood but isn't flagged as outside the city.
+- **Why:** 961 permits are in none of the shapes, but 953 of them are close by, many of them houseboats and docks.
+  Flagging them all would wrongly say that Seattle's houseboats aren't in Seattle. In the data, the gap between the two
+  groups runs from 261 to 445 meters.
+- **Rejected:** Giving nearby permits the closest neighborhood. That's a guess, and we don't guess.
+- **Limit:** A permit just across the city border isn't flagged. One with the city typed as King County is 90 meters away.
+- **Note:** Q11 said no distances are needed. This one is measured on a flat map in meters (EPSG:32610) and not stored.
+
+### D-24 · A point on a border gets one neighborhood (step 5, 2026-12-23)
+- **Decision:** If a point touches two shapes, it gets the first name in the alphabet.
+- **Why:** Otherwise the permit would appear twice. No permit is on a border today, but one could be next week.
+
+### D-25 · GeoPandas for the map work, saved beside the staging table (step 5, 2026-12-23)
+- **Decision:** The result is a GeoParquet file, `permits_spatial.parquet`, in the same dated staging folder.
+- **Why:** GeoParquet stores the points and their coordinate system with the table. "Curated" is kept for the one merged
+  table that step 6 makes.
+- **For step 6:** the fingerprint covers only the cleaned values. If the shapes or the flag rules change, the
+  fingerprint stays the same, so the merge must also notice changes in the columns added here.

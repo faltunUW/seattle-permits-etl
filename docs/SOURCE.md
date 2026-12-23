@@ -43,15 +43,16 @@ The pipeline will save the source's last-updated time with every download, so ol
 | Placeholder application date, 1900-01-01 | 21 | `flag_placeholder_date` |
 | Placeholder issue / completion date | 4 / 2 | Same flag |
 | No coordinates | 1,152 | `flag_missing_coords` |
-| Issued before applied | 15, including placeholders | Not decided yet |
-| Completed before issued | 10, including placeholders | Not decided yet |
-| Negative review days | 83, as low as -743 | Not decided yet |
-| Cost over $1 billion | 7 | Not decided yet |
+| Coordinates, but in none of the 94 neighborhoods | 961 (step 5) | Neighborhood stays empty. 8 of them are far away and get `flag_outside_seattle`; see below |
+| Issued before applied | 15, including placeholders | `flag_issued_before_applied` |
+| Completed before issued | 10, including placeholders | `flag_completed_before_issued` |
+| Negative number of days | 1,560 across all five day columns, as low as -2,302 (corrected in step 5) | `flag_negative_days` |
+| Cost over $1 billion | 7 | `flag_very_high_cost`: please check, not "wrong" |
 | City typed several ways (`SEATTLE`, `seattle`, `SEATLLE`) | 66 | Cleaned in step 4 |
 | Address but no zip code | 9,280, mostly from 2018 on | Leave empty, never guess. 9,134 of them have coordinates, so they still get a neighborhood |
 | Only one address per permit, even when the portal lists more | Unknown: the data doesn't show it | Known limit, see below |
 | `N/A` written as text instead of left empty | 6,962 in `permitclass`, 78,593 in `housingcategory` | Cleaned in step 4 |
-| Zip code that isn't 5 digits, such as `0` or `90` | 32 | Not decided yet |
+| Zip code that isn't 5 digits, such as `0` or `90` | 32 | `flag_invalid_zip` |
 
 **Example of a cost we can't trust:** permit `7103217-CN` turns a tenant space into a hookah lounge for $3,320,000,555.
 Two permits for one affordable housing building say $25 billion each. Any "total project value" that includes these is
@@ -62,6 +63,14 @@ wrong, but some very large costs may be real, such as $1.6 billion for a water t
 reason is that one project covers both: related permits describe three apartment buildings, one filed at each of these
 addresses. So a permit's location means "one point on the site", and a large site near a border could be counted in
 only one of its neighborhoods.
+
+**Negative days, corrected 2026-12-23.** The first count (83) looked only at `totaldaysplanreview`. The other day columns
+have more: 1,478 in `daysplanreviewcity` and 295 in `daysissuepermitcity`. A permit can have several, so the total is
+1,560 permits. We don't know why the city's numbers go below zero.
+
+**Permits beside the water.** 961 permits have coordinates but are in none of the 94 shapes. Most of them (953) are
+within about 260 meters of one, and many are houseboats and docks, because the shapes stop near the shore. The other 8
+are 445 meters to 2.6 kilometers away, south of the city. All counts in this section are from the 2026-12-23 snapshot.
 
 ## Download notes for step 3
 

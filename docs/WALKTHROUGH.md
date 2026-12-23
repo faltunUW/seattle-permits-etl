@@ -150,3 +150,55 @@ because staging can always be rebuilt from raw.
 📖 [pandas: reading CSV](https://pandas.pydata.org/docs/user_guide/io.html#csv-text-files) ·
 [pandas: missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html) ·
 [What is Parquet?](https://parquet.apache.org/docs/overview/)
+
+---
+
+## Step 5 · Spatial
+
+**Goal:** every permit has a point on the map, the neighborhood it's in, and a mark for each problem.
+
+All the code is in `src/permits_etl/spatial.py`. Read it in this order:
+
+| Function | Job |
+|---|---|
+| `add_spatial` | The whole story: read, add points, add neighborhoods, add flags, check, save |
+| `read_neighborhoods` | Reads the 94 shapes and checks that each has a name and a proper outline |
+| `add_points` | Turns latitude and longitude into a point |
+| `add_neighborhoods` | Finds which shape each point is in |
+| `add_flags` | One line per problem. Each line is a yes/no question about every permit |
+| `_is_outside` | Measures how far a point is from the city |
+
+### How a spatial join works
+
+A normal join matches rows with the same value, such as the same ID. A spatial join matches rows by **place**: "which
+shape is this dot in?" Think of dropping pins on a paper map and reading the name printed under each pin.
+
+Comparing 193,856 dots with 94 shapes one by one would take about 18 million checks. GeoPandas first draws a simple
+rectangle around each shape and skips every shape whose rectangle doesn't contain the dot. That's a **spatial index**.
+
+### Lines worth knowing
+
+```python
+gpd.points_from_xy(longitude, latitude)
+```
+Longitude comes **first**. We say "latitude, longitude", but map software wants x (left-right) before y (up-down).
+Swapping them is one of the most common mistakes in map work.
+
+```python
+matches = matches[~matches.index.duplicated()]
+```
+`~` means "not". "Keep only the rows that aren't a repeat." This protects us from a dot on a border.
+
+```python
+"flag_negative_days": (days < 0).any(axis=1),
+```
+`days < 0` asks the question in all five columns. `.any(axis=1)` looks along each row: "is at least one answer yes?"
+
+```python
+found.fillna(False).astype(bool)
+```
+"Is an empty date before 1901?" has no answer. We turn "no answer" into "no", so every flag is a clear yes or no.
+
+📖 [GeoPandas: spatial joins](https://geopandas.org/en/stable/docs/user_guide/mergingdata.html#spatial-joins) ·
+[GeoPandas: projections](https://geopandas.org/en/stable/docs/user_guide/projections.html) ·
+[GeoParquet](https://geoparquet.org/)

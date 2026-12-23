@@ -1,6 +1,6 @@
 # Project 02 — Automated Geospatial ETL Pipeline (Seattle Building Permits)
 
-> **Status:** Planning complete (2026-12-22). Steps 1–4 done. See `JOURNAL.md`.
+> **Status:** Planning complete (2026-12-22). Steps 1–4 done, step 5 built. See `JOURNAL.md`.
 > Source: `Industry_Portfolio_12_Projects_Learning_Order.pdf`, page 2 of 12, in `../../00-geoai-portfolio/`.
 > **Addition approved by the user on 2026-12-20:** an AWS cloud layer, with an S3 data lake and GitHub Actions → AWS login via OIDC. This is not in the PDF; it is covered in §4.
 
@@ -49,7 +49,7 @@ These are carried from the portfolio level (settled 2026-11-23) or decided on 20
 | **Q1 Dataset (2026-12-22)** | **Seattle Building Permits** as the one main source, plus the 94 Neighborhood Map Atlas polygons as the lookup. Why: permits change status over time (so the merge step has real updates), `permitnum` is unique, the size is manageable, it is public domain, and it feeds Project 3. Considered and rejected: 311 requests (2.56M rows, planned for Project 4), US wildfires (434,125 rows, no license listed), USGS earthquakes (189,384 rows at M4.5+ since 2000), Seattle crime reports (1.58M), Seattle fire 911 calls (2.24M, few columns). |
 | **Q2 Extract (2026-12-22)** | **Full dated snapshot each run**, paged with a fixed order, saved to `raw/snapshot_date=…/` and never modified. Only new or changed records (found by `permitnum` plus a content fingerprint) are merged into curated. Why: any result can be rebuilt from the original, and safe reruns can be proven. Cost: about 21 MB per snapshot gzipped (estimated from a 5,000-row sample). Incremental extract is a stretch goal. |
 | **Q3 Storage (2026-12-22)** | **Three layers:** raw → staging → curated GeoParquet, with curated loaded into one DuckDB file and the checks kept as `.sql` files. Why: a wrong number can be traced layer by layer, and the layout is a familiar one to data teams. |
-| **Q4 Bad rows (2026-12-22)** | **Flag, never delete.** Columns `flag_placeholder_date`, `flag_missing_coords`, `flag_outside_seattle`, `flag_duplicate_id`; the QA report counts each. Why: deleting the 46,329 rows with no `applieddate` would silently drop almost a quarter of the data. |
+| **Q4 Bad rows (2026-12-22)** | **Flag, never delete.** Columns `flag_placeholder_date`, `flag_missing_coords`, `flag_outside_seattle`, `flag_duplicate_id`; the QA report counts each. Five more were added in step 5 (D-22). Why: deleting the 46,329 rows with no `applieddate` would silently drop almost a quarter of the data. |
 | **Q5 Running (2026-12-22)** | **Plain Python CLI** (`uv run permits-etl run`) plus a **weekly GitHub Actions job** that runs the same command. No Airflow or Dagster, because there is only one pipeline. Known catch: GitHub pauses scheduled workflows in public repos after 60 days without activity. |
 | **Q6 Repo (2026-12-22)** | Public GitHub repo **`seattle-permits-etl`** (name free on the user's account, checked 2026-12-22), **MIT** license, built in `02-seattle-permits-etl/`. |
 | **Q7 What goes to S3 (2026-12-22)** | Raw snapshots (gzipped) and the curated GeoParquet. The DuckDB file stays local; the QA report is a CI download. Uploads use `boto3`; reads use DuckDB `httpfs`. |

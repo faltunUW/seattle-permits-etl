@@ -83,5 +83,25 @@ descriptions. "Empty" was measured on 2026-12-22 across 194,985 permits.
 |---|---|---|---|
 | `record_id` | text | What identifies a record: here, the permit number | step 4 |
 | `fingerprint` | text | A code made from all the cleaned values. If any value changes, the code changes | step 4 |
+| `neighborhood` | text | One of the 94 neighborhoods (`S_HOOD` in the city's file). Empty without coordinates or outside every shape | step 5 |
+| `neighborhood_group` | text | The larger area it belongs to, one of 20 (`L_HOOD`) | step 5 |
+| `geometry` | point | Longitude and latitude as a map point, EPSG:4326 | step 5 |
 
-Still to come: the neighborhood, the quality flags, and `is_deleted_in_source` (steps 5–6).
+### Problem flags (step 5)
+
+`true` means "this permit has the problem". An empty value never counts as a problem, except for missing coordinates.
+Counts are from the 2026-12-23 snapshot of 195,011 permits. In total, 2,801 permits have at least one flag.
+
+| Column | True when | Permits |
+|---|---|---|
+| `flag_placeholder_date` | Any date is before 1901 | 24 |
+| `flag_missing_coords` | There is no latitude or longitude | 1,155 |
+| `flag_outside_seattle` | The point is more than 300 meters from every neighborhood | 8 |
+| `flag_duplicate_id` | Another permit has the same `record_id` | 0 |
+| `flag_issued_before_applied` | `issued_date` is before `applied_date` | 15 |
+| `flag_completed_before_issued` | `completed_date` is before `issued_date` | 10 |
+| `flag_negative_days` | Any of the five day columns is below zero | 1,560 |
+| `flag_invalid_zip` | The zip code isn't exactly 5 digits | 32 |
+| `flag_very_high_cost` | The cost is over $1 billion. Please check it; it may be real | 7 |
+
+Still to come: `is_deleted_in_source` (step 6).

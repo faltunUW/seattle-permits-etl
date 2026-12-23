@@ -12,6 +12,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.12"
 # Each package is added in the step that first needs it (decision D-08).
 dependencies = [
+    "geopandas>=1.0",
     "pandas>=3.0",
     "pyarrow>=17",
     "requests>=2.32",

@@ -8,6 +8,7 @@ from pathlib import Path
 
 from permits_etl import __version__
 from permits_etl.extract import ExtractError, extract
+from permits_etl.spatial import SpatialError, add_spatial
 from permits_etl.stage import StageError, stage
 
 
@@ -24,6 +25,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("extract", help="download today's snapshot of the source data")
     commands.add_parser("stage", help="clean the newest snapshot: names, dates and numbers")
+    commands.add_parser("spatial", help="add map points, neighborhoods and problem flags")
     commands.add_parser("run", help="run the whole pipeline")
     return parser
 
@@ -57,10 +59,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{staged.rows:,} permits cleaned in {staged.path}")
         return 0
 
+    if args.command == "spatial":
+        try:
+            table = add_spatial(args.data_dir)
+        except (ExtractError, SpatialError) as error:
+            print(f"Adding neighborhoods failed: {error}", file=sys.stderr)
+            return 1
+        print(f"{table.rows:,} permits, {table.with_neighborhood:,} with a neighborhood")
+        for name, count in table.flags.items():
+            print(f"  {name:<30}{count:>7,}")
+        print(f"Saved in {table.path}")
+        return 0
+
     # Fail loudly until every step exists, so that a scheduled job can never report success
     # without having done the whole job.
     print(
-        "permits-etl run: the full pipeline isn't built yet. Try `extract`, then `stage`.",
+        "permits-etl run: this isn't built yet. Try `extract`, `stage`, then `spatial`.",
         file=sys.stderr,
     )
     return 1
