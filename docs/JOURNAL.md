@@ -205,6 +205,10 @@ needed a distance (D-23). Our first count of negative days, 83, had looked at on
 > **A and B done 2026-12-23:** added `test_a_zip_code_that_is_not_five_digits_is_marked` from a fill-in-the-blank version.
 > Result: `56 passed`. On the way, two extras in the expected name made the test fail (E-007): the function's name in
 > front, and a space at the end.
+>
+> **C done 2026-12-23, with help:** the planted bug was `<=` instead of `<` in `flag_negative_days`, so a permit with 0
+> days was marked as negative. The hard part was again getting from the error to the right file. What worked: search the
+> whole project for the strange name in the error. That is now the first tip in `TROUBLESHOOTING.md`.
 
 ### Reference quiz: Step 5
 

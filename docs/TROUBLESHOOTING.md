@@ -19,6 +19,12 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 
 The message shows where the check failed, which is in the test. The bug is usually in the code the test calls.
 
+**Try this first:** copy a strange name from the error, such as `flag_negative_days`, and search the whole project for it
+(Ctrl+Shift+F in VS Code). Look at the results in `src`. The test file's name helps too: `test_spatial.py` checks
+`spatial.py`.
+
+If that doesn't find it, follow the calls:
+
 1. **Read the test's name.** It says what should have happened.
 2. **Read the first `E` line.** In `assert A == B`, A is what we got and B is what we wanted. What's different?
 3. **Find which function gave A.** Look a few lines up in the test, then at its `import` lines for the file.
