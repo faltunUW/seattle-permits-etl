@@ -166,7 +166,7 @@ All the code is in `src/permits_etl/spatial.py`. Read it in this order:
 | `add_points` | Turns latitude and longitude into a point |
 | `add_neighborhoods` | Finds which shape each point is in |
 | `add_flags` | One line per problem. Each line is a yes/no question about every permit |
-| `_is_outside` | Measures how far a point is from the city |
+| `_is_outside` | Measures how far a point is from the city's land borders |
 
 ### How a spatial join works
 

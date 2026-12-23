@@ -146,7 +146,7 @@ def add_flags(permits: gpd.GeoDataFrame, shapes: gpd.GeoDataFrame) -> gpd.GeoDat
     problems = {
         "flag_placeholder_date": (dates < FIRST_REAL_DATE).any(axis=1),
         "flag_missing_coords": permits.geometry.isna(),
-        "flag_outside_seattle": _is_outside(permits, shapes),
+        "flag_outside_seattle_land": _is_outside(permits, shapes),
         "flag_duplicate_id": permits["record_id"].duplicated(keep=False),
         "flag_issued_before_applied": permits["issued_date"] < permits["applied_date"],
         "flag_completed_before_issued": permits["completed_date"] < permits["issued_date"],
@@ -160,7 +160,7 @@ def add_flags(permits: gpd.GeoDataFrame, shapes: gpd.GeoDataFrame) -> gpd.GeoDat
 
 
 def _is_outside(permits: gpd.GeoDataFrame, shapes: gpd.GeoDataFrame) -> pd.Series:
-    """Mark points that are far from every neighborhood, not only just off the shore."""
+    """Mark points far outside the city's land borders. Just off the shore doesn't count."""
     outside = pd.Series(False, index=permits.index)
     # Only permits without a neighborhood can be outside, so measure only those.
     unmatched = permits.geometry[permits["neighborhood"].isna() & permits.geometry.notna()]

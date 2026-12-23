@@ -111,7 +111,7 @@ def test_only_a_point_far_from_every_neighborhood_is_outside() -> None:
     houseboat, far_away = {"latitude": 47.651}, {"latitude": 47.66}
     assert process(houseboat, far_away)["neighborhood"].isna().all()
     assert flags_of(houseboat) == set()
-    assert flags_of(far_away) == {"flag_outside_seattle"}
+    assert flags_of(far_away) == {"flag_outside_seattle_land"}
 
 
 @pytest.mark.parametrize(

@@ -189,7 +189,7 @@ gives exactly the same file.
 94 neighborhoods has permits. A separate script worked out every neighborhood with its own method and recounted the flags
 from the raw text: no differences. No original value changed, and running it twice gives exactly the same file.
 
-**Found on the way:** 953 permits are just outside the shapes, many of them houseboats and docks, so "outside Seattle"
+**Found on the way:** 953 permits are just outside the shapes, many of them houseboats and docks, so "outside Seattle land"
 needed a distance (D-23). Our first count of negative days, 83, had looked at only one of five columns. It's 1,560.
 
 ### Hands-on: Step 5
@@ -210,7 +210,7 @@ needed a distance (D-23). Our first count of negative days, 83, had looked at on
    - Map software expects x (left-right) and then y (up-down). Swapped, Seattle's points would land off the map.
 3. **Why can a join add rows, and how do we prevent it?**
    - If one point matches two shapes, it appears twice. We keep one match, then check that the permits are the same.
-4. **Why isn't every permit without a neighborhood "outside Seattle"?**
+4. **Why isn't every permit without a neighborhood "outside Seattle land"?**
    - Most are houseboats and docks just past the edge of the shapes. Only 8 are really far away.
 5. **Explain this line:** `"flag_issued_before_applied": permits["issued_date"] < permits["applied_date"]`
    - It compares the two dates in every row. The answer is yes when the permit was issued before anyone applied for it.

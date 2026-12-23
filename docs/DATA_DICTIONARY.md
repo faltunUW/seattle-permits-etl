@@ -96,7 +96,7 @@ Counts are from the 2026-12-23 snapshot of 195,011 permits. In total, 2,801 perm
 |---|---|---|
 | `flag_placeholder_date` | Any date is before 1901 | 24 |
 | `flag_missing_coords` | There is no latitude or longitude | 1,155 |
-| `flag_outside_seattle` | The point is more than 300 meters from every neighborhood | 8 |
+| `flag_outside_seattle_land` | The point is more than 300 meters outside the city's land borders (the 94 neighborhood shapes) | 8 |
 | `flag_duplicate_id` | Another permit has the same `record_id` | 0 |
 | `flag_issued_before_applied` | `issued_date` is before `applied_date` | 15 |
 | `flag_completed_before_issued` | `completed_date` is before `issued_date` | 10 |

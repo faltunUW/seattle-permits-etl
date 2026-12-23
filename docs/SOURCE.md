@@ -43,7 +43,7 @@ The pipeline will save the source's last-updated time with every download, so ol
 | Placeholder application date, 1900-01-01 | 21 | `flag_placeholder_date` |
 | Placeholder issue / completion date | 4 / 2 | Same flag |
 | No coordinates | 1,152 | `flag_missing_coords` |
-| Coordinates, but in none of the 94 neighborhoods | 961 (step 5) | Neighborhood stays empty. 8 of them are far away and get `flag_outside_seattle`; see below |
+| Coordinates, but in none of the 94 neighborhoods | 961 (step 5) | Neighborhood stays empty. 8 of them are far away and get `flag_outside_seattle_land`; see below |
 | Issued before applied | 15, including placeholders | `flag_issued_before_applied` |
 | Completed before issued | 10, including placeholders | `flag_completed_before_issued` |
 | Negative number of days | 1,560 across all five day columns, as low as -2,302 (corrected in step 5) | `flag_negative_days` |

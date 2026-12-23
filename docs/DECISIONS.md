@@ -102,8 +102,9 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Why:** Each one can spoil a result, such as an average review time. A flag deletes nothing and is easy to ignore.
 - **Negative days** looks at all five day columns, not only the total: 1,560 permits instead of 83.
 
-### D-23 · "Outside Seattle" means more than 300 meters from every neighborhood (step 5, 2026-12-23)
-- **Decision:** A permit just outside the shapes has an empty neighborhood but isn't flagged as outside the city.
+### D-23 · "Outside Seattle land" means more than 300 meters outside the city's land borders (step 5, 2026-12-23)
+- **Name:** Chosen by the user instead of "outside Seattle". The 94 shapes stop near the shore, so they show land borders.
+- **Decision:** A permit just outside the shapes has an empty neighborhood but isn't flagged.
 - **Why:** 961 permits are in none of the shapes, but 953 of them are close by, many of them houseboats and docks.
   Flagging them all would wrongly say that Seattle's houseboats aren't in Seattle. In the data, the gap between the two
   groups runs from 261 to 445 meters.
