@@ -52,6 +52,8 @@ This folder is Project 2 of the user's 12-project geospatial and AI industry por
 
 ## First thing to do in a new chat
 
+If `private/HANDOFF.md` exists, read it first. It says where the last chat stopped. It's only on the user's computer.
+
 Planning is complete (all 15 questions settled 2026-12-22). Read the latest entry in `docs/JOURNAL.md` to see which build step is current. If the user's hands-on tasks for that step aren't done, help them finish those first. Build the next step only when the user says "next".
 
 ## Shared references
