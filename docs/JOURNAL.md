@@ -75,6 +75,11 @@ and up-to-date data can still contain mistakes, such as a $3.32 billion hookah l
 
 **C. Find one odd thing** that `SOURCE.md` doesn't mention.
 
+> **Done 2026-12-22:** both permits matched the portal. Two finds that `SOURCE.md` had missed: the portal lists **two
+> addresses** for permit `6883542-DM` while the data has one, and that permit has **no zip code**. Checking further
+> showed 9,280 permits with an address but no zip. The two-address problem can't be seen in the data at all; only
+> comparing with another source revealed it.
+
 ### Reference quiz: Step 2
 
 1. **Official data is still wrong sometimes. Why?**

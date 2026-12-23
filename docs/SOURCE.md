@@ -48,11 +48,19 @@ The pipeline will save the source's last-updated time with every download, so ol
 | Negative review days | 83, as low as -743 | Not decided yet |
 | Cost over $1 billion | 7 | Not decided yet |
 | City typed several ways (`SEATTLE`, `seattle`, `SEATLLE`) | 66 or more | Clean in step 4 |
+| Address but no zip code | 9,280, mostly from 2018 on | Leave empty, never guess. 9,134 of them have coordinates, so they still get a neighborhood |
+| Only one address per permit, even when the portal lists more | Unknown: the data doesn't show it | Known limit, see below |
 | `N/A` written as text instead of left empty | 6,962 in `permitclass` | Clean in step 4 |
 
 **Example of a cost we can't trust:** permit `7103217-CN` turns a tenant space into a hookah lounge for $3,320,000,555.
 Two permits for one affordable housing building say $25 billion each. Any "total project value" that includes these is
 wrong, but some very large costs may be real, such as $1.6 billion for a water treatment station.
+
+**One address per permit.** Found by hand on 2026-12-22: the portal lists two addresses for permit `6883542-DM`,
+5244 Rainier Ave S and 5201 42nd Ave S. The dataset has only the first and gives no hint of the second. The likely
+reason is that one project covers both: related permits describe three apartment buildings, one filed at each of these
+addresses. So a permit's location means "one point on the site", and a large site near a border could be counted in
+only one of its neighborhoods.
 
 ## Download notes for step 3
 
