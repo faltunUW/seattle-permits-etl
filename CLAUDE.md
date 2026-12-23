@@ -33,6 +33,7 @@ This folder is Project 2 of the user's 12-project geospatial and AI industry por
 - **Error log.** Every error or confusing message hit in this project, by the user or by Claude, gets an entry in `docs/TROUBLESHOOTING.md` (symptom, layer, cause, fix, prevention), plus an index row. When an error appears, search that file first.
 - **Document as you go.** Keep `docs/DECISIONS.md` and `docs/JOURNAL.md` current so the process can be pushed to GitHub and reused for job interviews.
 - **Interview notes are private.** They go in `private/`, which git ignores, never in `docs/`.
+- **Protect personal information (set 2026-12-22): "no matter what".** This repo is public. Before **every** push, scan the files and the commits being pushed for emails, passwords, keys, tokens, phone numbers, AWS account IDs and paths containing a user name. If anything is found, stop and don't push. Commits use the GitHub noreply email. Only the author name (license, package details, commits) is public.
 - Before the first push, confirm `gh auth status` shows the user logged in.
 
 ## AWS safety rules (this project)

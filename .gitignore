@@ -23,6 +23,10 @@ dist/
 .env
 .env.*
 .aws/
+*.pem
+*.key
+*credentials*
+*accessKeys*.csv
 
 # Editors and OS
 .vscode/
