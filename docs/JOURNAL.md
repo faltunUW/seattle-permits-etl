@@ -116,6 +116,10 @@ city calculates: permits by class, type and status all match. A second run downl
 > **A and B done 2026-12-22:** added `test_a_new_day_gets_its_own_folder` from a fill-in-the-blank version. Result:
 > `13 passed`. On the way, a leftover `____` gave a `SyntaxError` (E-004), which was good practice in reading only the
 > lines that start with `E`. Also learned why `MONDAY` is in capitals (a shared constant) and `tuesday` isn't.
+>
+> **C done 2026-12-23:** the planted bug was `>` instead of `!=` in the final row count check. `>` only notices extra
+> rows, so a download with a row missing (5 of 6) was accepted without an error. The test `_rows_missing` caught it.
+> Fixed, `13 passed`. On the way: a terminal in the wrong folder (E-005) and `=` in place of a comparison (E-006).
 
 ### Reference quiz: Step 3
 

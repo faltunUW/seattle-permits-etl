@@ -11,6 +11,8 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-002](#e-002--ruff-w292-no-newline-at-end-of-file) | `W292 No newline at end of file` | ruff | 1 |
 | [E-003](#e-003--pytest-permissionerror-on-its-temporary-folder) | `PermissionError: [WinError 5]` · `pytest-of-` | Windows / pytest | 3 |
 | [E-004](#e-004--syntaxerror-invalid-syntax-while-collecting-tests) | `SyntaxError: invalid syntax` · `1 error during collection` | Python / pytest | 3 |
+| [E-005](#e-005--no-module-named-pytest) | `No module named pytest` | terminal | 3 |
+| [E-006](#e-006--syntaxerror-cannot-assign-to-function-call) | `SyntaxError: cannot assign to function call` | Python | 3 |
 
 ## Already known from pyography
 
@@ -57,3 +59,24 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 - **Fix:** replace every `____` with real code, save, and run again.
 - **Prevent:** skip the long middle part of the message and read the last lines that start with `E`. They give the
   file, the line number, and `^^^^` under the exact spot.
+
+### E-005 · `No module named pytest`
+- **Date / who:** 2026-12-23 · user · Step 3
+- **Symptom:** `uv run python -m pytest` stops with `python.exe: No module named pytest`. The path in the message shows
+  a different Python (3.14) from the project's (3.13).
+- **Layer:** the terminal. The code and the tests were fine.
+- **Cause:** a new VS Code terminal had opened in the home folder. `uv` looks for `pyproject.toml` in the current
+  folder and its parents. It found none, so it used a general Python that doesn't have pytest.
+- **Fix:** `cd` into the project folder and run the command again.
+- **Prevent:** check that the prompt ends with `02-seattle-permits-etl>` before running anything. In VS Code, open
+  the project with File → Open Folder, and new terminals start in the right place.
+
+### E-006 · `SyntaxError: cannot assign to function call`
+- **Date / who:** 2026-12-23 · user · Step 3
+- **Symptom:** `SyntaxError: cannot assign to function call here. Maybe you meant '==' instead of '='?` pointing at
+  `if len(seen) = expected:`. No tests ran: `2 errors during collection`.
+- **Layer:** Python. Both test files import the broken file, so both failed.
+- **Cause:** a single `=` stores a value (`x = 5`). It can't ask a question, and an `if` needs a question.
+- **Fix:** use a comparison. Here it's `!=` ("is different from").
+- **Prevent:** `=` stores, `==` asks "same?", `!=` asks "different?". Python's "Maybe you meant" is only a guess: `==`
+  would have run, but it would have raised the error on every good download.
