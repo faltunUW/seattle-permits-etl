@@ -159,6 +159,10 @@ gives exactly the same file.
 
 > **A and B done 2026-12-23:** added `test_a_new_status_gives_a_new_fingerprint` from a fill-in-the-blank version.
 > Result: `36 passed`.
+>
+> **C done 2026-12-23, with help:** the planted bug was `folders[0]` (the oldest snapshot) instead of `folders[-1]` (the
+> newest) in `latest_snapshot`. With only one snapshot on disk, running the program looked fine; only the test noticed.
+> The hard part was getting from the failing test to the broken line. The method is now in `TROUBLESHOOTING.md`.
 
 ### Reference quiz: Step 4
 

@@ -14,6 +14,17 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-005](#e-005--no-module-named-pytest) | `No module named pytest` | terminal | 3 |
 | [E-006](#e-006--syntaxerror-cannot-assign-to-function-call) | `SyntaxError: cannot assign to function call` | Python | 3 |
 
+## How to follow a failing test to the bug
+
+The message shows where the check failed, which is in the test. The bug is usually in the code the test calls.
+
+1. **Read the test's name.** It says what should have happened.
+2. **Read the first `E` line.** In `assert A == B`, A is what we got and B is what we wanted. What's different?
+3. **Find which function gave A.** Look a few lines up in the test, then at its `import` lines for the file.
+4. **Open that function** and ask which line decides the part that's wrong. If it calls another function, go there.
+
+In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md` lists what each function does.
+
 ## Already known from pyography
 
 - `Application Control policy has blocked this file`: use `uv run python -m <tool>` instead of the tool's `.exe`.
