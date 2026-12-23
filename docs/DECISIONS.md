@@ -122,3 +122,21 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
   table that step 6 makes.
 - **For step 6:** the fingerprint covers only the cleaned values. If the shapes or the flag rules change, the
   fingerprint stays the same, so the merge must also notice changes in the columns added here.
+
+### D-26 · Merge by permit number: add, update, keep (step 6, 2026-12-23)
+- **Decision:** New permits are added, changed ones are replaced by the new version, and vanished ones are kept and
+  marked (Q13). A permit that comes back loses its mark. This was also the user's prediction, apart from vanished ones.
+- **What counts as changed:** a different fingerprint, neighborhood or flag. The fingerprint alone would miss a change
+  in our own rules (D-25).
+
+### D-27 · One final table, replaced only when something changed (step 6, 2026-12-23)
+- **Decision:** The new table is written under a temporary name and then takes the old one's place. If a run adds,
+  updates and deletes nothing, the file isn't touched.
+- **Why:** There's always one complete table to use. The dated raw copies remain, so it can be rebuilt.
+- **Limit:** Only the latest version of each permit is kept. Full change history is a stretch goal (Q13).
+
+### D-28 · An older snapshot is refused (step 6, 2026-12-23)
+- **Decision:** Merging a snapshot from before the table's last change is an error. So is a repeated permit number, or
+  different columns.
+- **Why:** Old data would quietly undo newer updates.
+- **Side effect:** if a later step adds a column, the final table has to be rebuilt from the snapshots.

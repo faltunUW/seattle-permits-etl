@@ -7,6 +7,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from permits_etl import __version__
+from permits_etl.curate import CurateError, curate
 from permits_etl.extract import ExtractError, extract
 from permits_etl.spatial import SpatialError, add_spatial
 from permits_etl.stage import StageError, stage
@@ -26,6 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("extract", help="download today's snapshot of the source data")
     commands.add_parser("stage", help="clean the newest snapshot: names, dates and numbers")
     commands.add_parser("spatial", help="add map points, neighborhoods and problem flags")
+    commands.add_parser("curate", help="merge the newest snapshot into the final table")
     commands.add_parser("run", help="run the whole pipeline")
     return parser
 
@@ -71,10 +73,21 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"Saved in {table.path}")
         return 0
 
+    if args.command == "curate":
+        try:
+            curated = curate(args.data_dir)
+        except (SpatialError, CurateError) as error:
+            print(f"Merging failed: {error}", file=sys.stderr)
+            return 1
+        merge = curated.merge
+        print(f"{merge.added:,} added, {merge.updated:,} updated, {merge.deleted:,} deleted")
+        print(f"{len(merge.table):,} permits in {curated.path}")
+        return 0
+
     # Fail loudly until every step exists, so that a scheduled job can never report success
     # without having done the whole job.
     print(
-        "permits-etl run: this isn't built yet. Try `extract`, `stage`, then `spatial`.",
+        "permits-etl run: this isn't built yet. Try the other commands in order.",
         file=sys.stderr,
     )
     return 1

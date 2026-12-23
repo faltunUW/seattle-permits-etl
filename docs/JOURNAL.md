@@ -222,3 +222,42 @@ needed a distance (D-23). Our first count of negative days, 83, had looked at on
    - Most are houseboats and docks just past the edge of the shapes. Only 8 are really far away.
 5. **Explain this line:** `"flag_issued_before_applied": permits["issued_date"] < permits["applied_date"]`
    - It compares the two dates in every row. The answer is yes when the permit was issued before anyone applied for it.
+
+---
+
+## 2026-12-23 · Step 6: Curate
+
+**Prediction (user):** "cross check it to make sure there is no duplicate, also update the existing ones if there is a
+change and add the new comings and save it as a new file. To make the crosscheck easier, I can use the fingerprint."
+
+**How it compared:** this is how it works. Three details were added: vanished permits are kept and marked, the
+neighborhood and flags are compared too, and the new file takes the old one's place.
+
+**What was built:** `permits-etl curate`, which makes `data/curated/permits.parquet`, and 11 test cases.
+
+**Result:** the first run added 195,011 permits in about a second. The second said `0 added, 0 updated, 0 deleted` and
+left the file as it was. We have only one real snapshot, so a pretend next week was made from it: 2 new permits, 5
+changed, 3 removed. The merge found exactly those, and no other permit changed.
+
+### Hands-on: Step 6
+
+**A. Run it yourself, twice.** `uv run python -m permits_etl curate`
+
+**B. Write one test** in `tests/test_curate.py`:
+
+> Week 1 has permit A. Week 2 has A and a new permit, B. The final table should have both, and 1 should count as added.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 6
+
+1. **What is an upsert?**
+   - Update the records that exist, insert the ones that don't.
+2. **Why isn't the fingerprint enough here?**
+   - It's made before the neighborhood and flags. If our own rules change, the fingerprint stays the same.
+3. **Why keep a permit that the city removed?**
+   - Deleting it would hide that something changed. With the mark, everyone can choose to leave it out.
+4. **Why refuse an older snapshot?**
+   - It would replace newer values with old ones, and nobody would notice.
+5. **Explain this line:** `vanished = old.index[~old.index.isin(new.index)]`
+   - `~` means "not". It gives the permit numbers that are in the old table but not in the new snapshot.

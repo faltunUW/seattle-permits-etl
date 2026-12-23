@@ -7,12 +7,12 @@ missing dates and missing coordinates. This pipeline downloads a dated copy, cle
 neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
 creates duplicates.
 
-> **Status:** early development. The download, the cleaning and the neighborhood matching work; the rest is being built step by step.
+> **Status:** early development. The download, the cleaning, the neighborhood matching and the merge work; the rest is being built step by step.
 
 ## Build progress
 
 ```
-████████░░░░░░░░░░░░  42%   (5 of 12 steps done)
+█████████░░░░░░░░░░░  47%   (5 of 12 steps done, step 6 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -25,7 +25,7 @@ are finished.
 | 3 | Extract: dated snapshot and manifest | ✅ Done |
 | 4 | Stage: names, types, IDs, fingerprints | ✅ Done |
 | 5 | Spatial: points, neighborhoods, flags | ✅ Done |
-| 6 | Curate: merge without duplicates | ⬜ |
+| 6 | Curate: merge without duplicates | 🔨 Built; test and bug hunt to do |
 | 7 | DuckDB and SQL checks | ⬜ |
 | 8 | One command, quality report and map | ⬜ |
 | 9 | CI on GitHub Actions | ⬜ |
@@ -58,6 +58,7 @@ uv sync                               # create .venv and install the project plu
 uv run python -m permits_etl extract  # download today's data (about 30 seconds, 19 MB)
 uv run python -m permits_etl stage    # clean it: names, dates and numbers (about 7 seconds)
 uv run python -m permits_etl spatial  # add map points, neighborhoods and problem flags (about 4 seconds)
+uv run python -m permits_etl curate   # merge it into the final table (about 1 second)
 uv run python -m pytest               # run the tests
 uv run ruff check .                   # lint
 uv run ruff format .                  # format

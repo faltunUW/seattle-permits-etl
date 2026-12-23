@@ -104,4 +104,13 @@ Counts are from the 2026-12-23 snapshot of 195,011 permits. In total, 2,801 perm
 | `flag_invalid_zip` | The zip code isn't exactly 5 digits | 32 |
 | `flag_very_high_cost` | The cost is over $1 billion. Please check it; it may be real | 7 |
 
-Still to come: `is_deleted_in_source` (step 6).
+### History (step 6)
+
+These are only in the final table, `data/curated/permits.parquet`. Every date is the date of a snapshot.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `first_seen` | date | The first snapshot that had this permit. **Not** when the city created it |
+| `last_changed` | date | The last snapshot in which anything about it changed, including our own neighborhood or flags |
+| `is_deleted_in_source` | yes/no | `true` if the newest snapshot no longer has this permit |
+| `deleted_since` | date | The first snapshot without it. Empty if it's still there |

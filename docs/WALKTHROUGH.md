@@ -202,3 +202,57 @@ found.fillna(False).astype(bool)
 📖 [GeoPandas: spatial joins](https://geopandas.org/en/stable/docs/user_guide/mergingdata.html#spatial-joins) ·
 [GeoPandas: projections](https://geopandas.org/en/stable/docs/user_guide/projections.html) ·
 [GeoParquet](https://geoparquet.org/)
+
+---
+
+## Step 6 · Curate
+
+**Goal:** one final table that can be updated every week without repeating or losing a permit.
+
+All the code is in `src/permits_etl/curate.py`. Read it in this order:
+
+| Function | Job |
+|---|---|
+| `curate` | The whole story: find the newest snapshot, merge it, save if something changed |
+| `merge_permits` | The heart of the step: sorts permits into groups and combines the two tables |
+| `_is_different` | Compares the old and new version of each permit |
+| `_check` | Stops the merge if the input can't be trusted |
+| `_with_history` | Adds the four empty history columns |
+
+### The groups
+
+Think of updating a contact list from a new full list.
+
+| Permit is in | What happens | Counted as |
+|---|---|---|
+| Only the new list | Add it | added |
+| Both, and something differs | Take the new version | updated |
+| Both, and nothing differs | Nothing | (not counted) |
+| Only the old list | Keep it and mark it | deleted, the first time only |
+
+Adding and updating in one go is called an **upsert** (update + insert).
+
+**Idempotent** means that doing it twice gives the same result as doing it once. An elevator button is idempotent:
+pressing it again doesn't call a second elevator. Here, a second run says `0 added, 0 updated, 0 deleted`.
+
+### Lines worth knowing
+
+```python
+is_known = new.index.isin(old.index)
+```
+"For each permit in the new list, is its number also in the old list?" The index holds the permit numbers.
+
+```python
+different = (before != after).fillna(False).astype(bool)
+return (different | (before.isna() != after.isna())).any(axis=1)
+```
+Comparing with an empty value gives no answer, so the second line also asks: "is one of them empty and the other not?"
+Without it, a permit that lost its neighborhood would look unchanged.
+
+```python
+if len(table) != len(old) + len(added) or table["record_id"].duplicated().any():
+```
+A last check before saving. The final table must have every old permit plus the new ones, each exactly once.
+
+📖 [pandas: merging and concatenating](https://pandas.pydata.org/docs/user_guide/merging.html) ·
+[pandas: indexing with loc](https://pandas.pydata.org/docs/user_guide/indexing.html)
