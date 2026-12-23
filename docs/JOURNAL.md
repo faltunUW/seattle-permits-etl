@@ -131,3 +131,41 @@ city calculates: permits by class, type and status all match. A second run downl
    - A short fingerprint calculated from a file's contents. If one character changes, the fingerprint changes.
 4. **Why use a pretend website in the tests?**
    - It's fast, works offline, and can misbehave on purpose. We can't ask the real city to send broken data.
+
+---
+
+## 2026-12-23 · Step 4: Stage
+
+**Prediction (user):** "keep them and mark the problem", about permits dated 1900. This is the project's rule (Q4). The
+keeping happens here; the marking happens in step 5.
+
+**What was built:** `permits-etl stage`, which turns the newest snapshot into one Parquet table, and 22 test cases.
+
+**Result:** 195,011 permits in, 195,011 out, in about 7 seconds. A separate script compared every cleaned value with the
+raw file. Only 67 text values are written differently (66 cities and 1 state), and `N/A` became empty. Running it twice
+gives exactly the same file.
+
+**Found on the way:** 32 zip codes aren't 5 digits (such as `0`), and `location1` only repeats the coordinates (D-20).
+
+### Hands-on: Step 4
+
+**A. Run it yourself.** `uv run python -m permits_etl stage`
+
+**B. Write one test** in `tests/test_stage.py`:
+
+> When a permit's status changes from Issued to Completed, its fingerprint should be different.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 4
+
+1. **Why read everything as text first?**
+   - So that we decide the types, not pandas. A guess can damage a value, such as a zip code.
+2. **What is the fingerprint for?**
+   - Step 6 compares this week's codes with last week's. Same code: skip. Different code: update.
+3. **Why does an unreadable date stop the program?**
+   - If it became empty, nobody would notice that something is wrong with the source.
+4. **Why Parquet and not CSV?**
+   - Parquet remembers the type of every column, and a program can read only the columns it needs. A CSV is only text.
+5. **Explain this line:** `text = text.mask(text.isin(NO_VALUE))`
+   - Wherever the value is `""` or `"N/A"`, replace it with a real "missing" value.

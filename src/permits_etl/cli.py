@@ -8,6 +8,7 @@ from pathlib import Path
 
 from permits_etl import __version__
 from permits_etl.extract import ExtractError, extract
+from permits_etl.stage import StageError, stage
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -22,6 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("extract", help="download today's snapshot of the source data")
+    commands.add_parser("stage", help="clean the newest snapshot: names, dates and numbers")
     commands.add_parser("run", help="run the whole pipeline")
     return parser
 
@@ -46,7 +48,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{permits['rows']:,} permits and {areas['rows']} neighborhoods in {snapshot.folder}")
         return 0
 
+    if args.command == "stage":
+        try:
+            staged = stage(args.data_dir)
+        except (ExtractError, StageError) as error:
+            print(f"Cleaning failed: {error}", file=sys.stderr)
+            return 1
+        print(f"{staged.rows:,} permits cleaned in {staged.path}")
+        return 0
+
     # Fail loudly until every step exists, so that a scheduled job can never report success
     # without having done the whole job.
-    print("permits-etl run: the full pipeline isn't built yet. Try `extract`.", file=sys.stderr)
+    print(
+        "permits-etl run: the full pipeline isn't built yet. Try `extract`, then `stage`.",
+        file=sys.stderr,
+    )
     return 1

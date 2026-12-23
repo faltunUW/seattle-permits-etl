@@ -97,3 +97,56 @@ a second and never touch the internet.
 
 📖 [Socrata paging](https://dev.socrata.com/docs/paging.html) · [requests](https://requests.readthedocs.io/) ·
 [pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+
+---
+
+## Step 4 · Stage
+
+**Goal:** one tidy table with clear names and real types, without losing a single permit.
+
+All the code is in `src/permits_etl/stage.py`. Read it in this order:
+
+| Part | Job |
+|---|---|
+| `COLUMNS` | The list of all 40 columns we keep: old name, new name, kind of value. Most of the step is this list |
+| `stage` | The whole story: read the pages, clean them, count the permits, save the file |
+| `clean` | Fixes the text, converts every column, sorts, and adds `record_id` and `fingerprint` |
+| `_convert` | Turns one column of text into numbers, dates or yes/no, or stops with an error |
+| `_fingerprints` | Makes one short code per permit from its values |
+
+### One permit, before and after
+
+| Before (all text) | After |
+|---|---|
+| `applieddate` = `"2024-03-05T00:00:00.000"` | `applied_date` = 2024-03-05, a real date |
+| `estprojectcost` = `"30000.0000"` | `est_project_cost` = 30000.0, a real number |
+| `dependentbuilding` = `"0"` | `dependent_building` = false |
+| `permitclass` = `"N/A"` | `permit_class` = empty |
+| `originalcity` = `"SEATLLE"` | `original_city` = `SEATTLE` |
+
+**Why types matter:** as text, `"9"` is bigger than `"10"`, because text is compared letter by letter. Sorting costs or
+finding the newest date only works reliably with real numbers and dates.
+
+### Lines worth knowing
+
+```python
+pd.read_csv(page, dtype=str, keep_default_na=False)
+```
+"Read everything as text and don't guess." If pandas guessed, a zip code column with empty cells would turn into
+numbers like `98118.0`.
+
+```python
+json.dumps(row, default=str)
+```
+Writes the values as one line of text before the fingerprint is calculated. The quotes and commas keep the values
+apart, so `"ab", "c"` and `"a", "bc"` give different codes.
+
+```python
+partial.replace(path)
+```
+The same trick as in step 3: write under a temporary name, then rename. Here an older file is replaced, which is safe,
+because staging can always be rebuilt from raw.
+
+📖 [pandas: reading CSV](https://pandas.pydata.org/docs/user_guide/io.html#csv-text-files) ·
+[pandas: missing data](https://pandas.pydata.org/docs/user_guide/missing_data.html) ·
+[What is Parquet?](https://parquet.apache.org/docs/overview/)

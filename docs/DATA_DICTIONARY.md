@@ -1,83 +1,87 @@
 # Data dictionary
 
-What every column in the **raw** Seattle permits data means. Meanings are shortened from the city's own column
+What every column in the Seattle permits data means. Meanings are shortened from the city's own column
 descriptions. "Empty" was measured on 2026-12-22 across 194,985 permits.
 
 > **Everything arrives as text**, even numbers and dates (`"30000.0000"`). Step 4 converts them.
-> "Type" below is what the value should become.
+> "Clean name" and "Type" are what the staging table uses. A 0 / 1 column becomes false / true.
 
 ## What it is
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `permitnum` | text | The permit's unique number. The ending shows the kind, e.g. `-CN` construction, `-DM` demolition | 0% |
-| `permitclass` | text | Kind of property, e.g. Single Family/Duplex, Commercial | 0% |
-| `permitclassmapped` | text | Residential or Non-Residential | 0% |
-| `permittypemapped` | text | Broad type: Building, Demolition, Roof, Grading, or an exemption request | 0% |
-| `permittypedesc` | text | Narrower type, e.g. New, Addition/Alteration | 7% |
-| `description` | text | Free-text summary of the work | <1% |
-| `statuscurrent` | text | The latest finished stage, e.g. Issued, Completed | 0% |
-| `link` | web link | The permit's page on the city's permit portal | 0% |
-| `relatedmup` | text | Number of a related land use permit | 93% |
-| `parentpermitnum` | text | Number of the larger permit this one belongs to | 95% |
-| `dependentbuilding` | 0 / 1 | 1 if it depends on another application | 0% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `permitnum` | `permit_num` | text | The permit's unique number. The ending shows the kind, e.g. `-CN` construction, `-DM` demolition | 0% |
+| `permitclass` | `permit_class` | text | Kind of property, e.g. Single Family/Duplex, Commercial | 0% |
+| `permitclassmapped` | `permit_class_mapped` | text | Residential or Non-Residential | 0% |
+| `permittypemapped` | `permit_type_mapped` | text | Broad type: Building, Demolition, Roof, Grading, or an exemption request | 0% |
+| `permittypedesc` | `permit_type_desc` | text | Narrower type, e.g. New, Addition/Alteration | 7% |
+| `description` | `description` | text | Free-text summary of the work | <1% |
+| `statuscurrent` | `status_current` | text | The latest finished stage, e.g. Issued, Completed | 0% |
+| `link` | `link` | web link | The permit's page on the city's permit portal | 0% |
+| `relatedmup` | `related_mup` | text | Number of a related land use permit | 93% |
+| `parentpermitnum` | `parent_permit_num` | text | Number of the larger permit this one belongs to | 95% |
+| `dependentbuilding` | `dependent_building` | 0 / 1 | 1 if it depends on another application | 0% |
 
 ## Money and housing
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `estprojectcost` | number | Estimated cost of the work, in dollars, as entered | 18% |
-| `housingunits` | number | Net change in homes (added minus removed) | 0% |
-| `housingunitsadded` | number | Homes added | 52% |
-| `housingunitsremoved` | number | Homes removed | 52% |
-| `dwellingunittype` | text | Kind of home being built | 85% |
-| `housingcategory` | text | The city's housing group, e.g. Middle Housing | 0% |
-| `standardplan` | 0 / 1 | 1 if it uses a pre-approved backyard cottage plan | 85% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `estprojectcost` | `est_project_cost` | number | Estimated cost of the work, in dollars, as entered | 18% |
+| `housingunits` | `housing_units` | number | Net change in homes (added minus removed) | 0% |
+| `housingunitsadded` | `housing_units_added` | number | Homes added | 52% |
+| `housingunitsremoved` | `housing_units_removed` | number | Homes removed | 52% |
+| `dwellingunittype` | `dwelling_unit_type` | text | Kind of home being built | 85% |
+| `housingcategory` | `housing_category` | text | The city's housing group, e.g. Middle Housing | 0% |
+| `standardplan` | `standard_plan` | 0 / 1 | 1 if it uses a pre-approved backyard cottage plan | 85% |
 
 ## Main dates
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `applieddate` | date | The city accepted the application as complete | 24% |
-| `issueddate` | date | The permit was issued | 27% |
-| `completeddate` | date | All inspections were finished | 44% |
-| `expiresdate` | date | The permit runs out | 27% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `applieddate` | `applied_date` | date | The city accepted the application as complete | 24% |
+| `issueddate` | `issued_date` | date | The permit was issued | 27% |
+| `completeddate` | `completed_date` | date | All inspections were finished | 44% |
+| `expiresdate` | `expires_date` | date | The permit runs out | 27% |
 
 ## Where
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `originaladdress1` | text | Street address | <1% |
-| `originalcity` | text | City, typed by hand | 5% |
-| `originalstate` | text | State | 5% |
-| `originalzip` | text | Zip code; keep as text | 5% |
-| `latitude` | number | North-south position | <1% |
-| `longitude` | number | East-west position | <1% |
-| `location1` | point | Latitude and longitude again, in one column | <1% |
-| `zoning` | text | Zoning code | 85% |
-| `development_site` | text | The city's number for the property | 86% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `originaladdress1` | `original_address` | text | Street address | <1% |
+| `originalcity` | `original_city` | text | City, typed by hand | 5% |
+| `originalstate` | `original_state` | text | State | 5% |
+| `originalzip` | `original_zip` | text | Zip code; keep as text | 5% |
+| `latitude` | `latitude` | number | North-south position | <1% |
+| `longitude` | `longitude` | number | East-west position | <1% |
+| `location1` | (dropped) | point | Latitude and longitude again, in one column | <1% |
+| `zoning` | `zoning` | text | Zoning code | 85% |
+| `development_site` | `development_site` | text | The city's number for the property | 86% |
 
 ## Review time
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `totaldaysplanreview` | number | Days from application to the end of all reviews | 79% |
-| `daysinitialplanreview` | number | Days from application to the end of the first review | 79% |
-| `daysplanreviewcity` | number | Review days when the city was responsible | 79% |
-| `daysoutcorrections` | number | Review days when the applicant was making corrections | 10% |
-| `daysissuepermitcity` | number | City-controlled days from application to issue | 96% |
-| `numberreviewcycles` | number | Number of review rounds | 6% |
-| `initialreviewcompletedate` | date | First review finished | 79% |
-| `planreviewcompletedate` | date | All reviews finished | 79% |
-| `readytoissuedate` | date | Ready to issue, waiting for final fees | 71% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `totaldaysplanreview` | `total_days_plan_review` | number | Days from application to the end of all reviews | 79% |
+| `daysinitialplanreview` | `days_initial_plan_review` | number | Days from application to the end of the first review | 79% |
+| `daysplanreviewcity` | `days_plan_review_city` | number | Review days when the city was responsible | 79% |
+| `daysoutcorrections` | `days_out_corrections` | number | Review days when the applicant was making corrections | 10% |
+| `daysissuepermitcity` | `days_issue_permit_city` | number | City-controlled days from application to issue | 96% |
+| `numberreviewcycles` | `number_review_cycles` | number | Number of review rounds | 6% |
+| `initialreviewcompletedate` | `initial_review_complete_date` | date | First review finished | 79% |
+| `planreviewcompletedate` | `plan_review_complete_date` | date | All reviews finished | 79% |
+| `readytoissuedate` | `ready_to_issue_date` | date | Ready to issue, waiting for final fees | 71% |
 
 ## Who
 
-| Column | Type | Meaning | Empty |
-|---|---|---|---|
-| `contractorcompanyname` | text | Contractor on the permit | 83% |
+| Raw name | Clean name | Type | Meaning | Empty |
+|---|---|---|---|---|
+| `contractorcompanyname` | `contractor_company_name` | text | Contractor on the permit | 83% |
 
 ## Columns the pipeline adds
 
-Filled in as steps 4–6 build them: `record_id`, the content fingerprint, the neighborhood, the quality flags, and
-`is_deleted_in_source`.
+| Column | Type | Meaning | Added in |
+|---|---|---|---|
+| `record_id` | text | What identifies a record: here, the permit number | step 4 |
+| `fingerprint` | text | A code made from all the cleaned values. If any value changes, the code changes | step 4 |
+
+Still to come: the neighborhood, the quality flags, and `is_deleted_in_source` (steps 5–6).

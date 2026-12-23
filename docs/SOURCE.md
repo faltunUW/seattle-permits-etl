@@ -47,10 +47,11 @@ The pipeline will save the source's last-updated time with every download, so ol
 | Completed before issued | 10, including placeholders | Not decided yet |
 | Negative review days | 83, as low as -743 | Not decided yet |
 | Cost over $1 billion | 7 | Not decided yet |
-| City typed several ways (`SEATTLE`, `seattle`, `SEATLLE`) | 66 or more | Clean in step 4 |
+| City typed several ways (`SEATTLE`, `seattle`, `SEATLLE`) | 66 | Cleaned in step 4 |
 | Address but no zip code | 9,280, mostly from 2018 on | Leave empty, never guess. 9,134 of them have coordinates, so they still get a neighborhood |
 | Only one address per permit, even when the portal lists more | Unknown: the data doesn't show it | Known limit, see below |
-| `N/A` written as text instead of left empty | 6,962 in `permitclass` | Clean in step 4 |
+| `N/A` written as text instead of left empty | 6,962 in `permitclass`, 78,593 in `housingcategory` | Cleaned in step 4 |
+| Zip code that isn't 5 digits, such as `0` or `90` | 32 | Not decided yet |
 
 **Example of a cost we can't trust:** permit `7103217-CN` turns a tenant space into a hookah lounge for $3,320,000,555.
 Two permits for one affordable housing building say $25 billion each. Any "total project value" that includes these is

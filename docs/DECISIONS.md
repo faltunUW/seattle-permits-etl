@@ -73,3 +73,25 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 ### D-16 · Download by code, not by hand (step 3, 2026-12-22)
 - **Decision:** The user considered downloading the file manually and chose code.
 - **Why:** The weekly job has nobody to click a button, and code checks that nothing is missing.
+
+### D-17 · Step 4 changes how a value is written, never what it says (step 4, 2026-12-23)
+- **Decision:** Staging fixes names, types, `N/A` and different spellings of one city. A 1900 date or a $25 billion
+  cost stays as it is. Step 5 marks such values. This was also the user's prediction: "keep them and mark the problem".
+- **Why:** Converting and judging are separate jobs. When a number looks wrong, we know which step to look in.
+
+### D-18 · A value that can't be converted stops the run (step 4, 2026-12-23)
+- **Decision:** An unreadable date or number, or a renamed column, is an error. It never quietly becomes empty.
+- **Why:** The city's website already stores these columns as dates and numbers, so a bad one means something big
+  changed. Turning it into an empty value would hide that.
+
+### D-19 · The fingerprint is made from the cleaned values (step 4, 2026-12-23)
+- **Decision:** SHA-256 of each permit's cleaned values, in a fixed column order.
+- **Why:** Changing `Seattle` to `SEATTLE` isn't a real change to a permit, so it shouldn't look like one.
+- **Side effect:** if we improve the cleaning rules, the affected permits count as changed and get updated. We want that.
+
+### D-20 · Drop `location1` (step 4, 2026-12-23)
+- **Why:** It repeats `latitude` and `longitude`. Checked on 193,856 permits: every pair is equal. The raw copy keeps it.
+
+### D-21 · pandas to clean, Parquet to store (step 4, 2026-12-23)
+- **Decision:** pandas does the cleaning, and pyarrow writes a Parquet file with a fixed type for every column.
+- **Why:** A CSV forgets types, so every reader has to guess again. Parquet remembers that a zip code is text.
