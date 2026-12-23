@@ -65,7 +65,7 @@ only one of its neighborhoods.
 ## Download notes for step 3
 
 - Ask for pages in a fixed order (`$order=:id`), or rows can repeat or go missing between pages.
-- In the JSON version, empty columns are left out of a row completely, and `link` and `location1` are nested.
+- We use the CSV version (D-13). In the JSON version, empty columns are left out of a row completely, and `link` and `location1` are nested.
 - Asking for all 41 empty counts in one request made the server fail (error 500). One column at a time worked.
 
 ## Neighborhood lookup

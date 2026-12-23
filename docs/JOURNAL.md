@@ -90,3 +90,36 @@ and up-to-date data can still contain mistakes, such as a $3.32 billion hookah l
    - They're labels, not amounts. As numbers, a code like 02139 would lose its leading zero.
 4. **Why is an empty application date different from 1900-01-01?**
    - Empty honestly says "unknown". 1900-01-01 looks like a real date and would quietly break averages and charts.
+
+---
+
+## 2026-12-22 · Step 3: Extract
+
+**Prediction:** skipped. The user asked a better question instead: why write code when the file can be downloaded by
+hand? For a one-time look, it can. This pipeline runs every week with nobody there, so it needs code (D-16).
+
+**What was built:** `permits-etl extract`, which saves a dated snapshot with a manifest, and 8 tests.
+
+**Result:** 195,011 permits and 94 neighborhoods in 30 seconds, 19 MB compressed. Checked separately against totals the
+city calculates: permits by class, type and status all match. A second run downloaded nothing.
+
+### Hands-on: Step 3
+
+**A. Run it yourself.** `uv run python -m permits_etl extract`, then open `manifest.json` in the new folder.
+
+**B. Write one test** in `tests/test_extract.py`:
+
+> Running on Monday and again on Tuesday should give two different folders, and Monday's should still exist.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 3
+
+1. **How do we know the download is complete?**
+   - The number of different permit numbers must equal the row count the city reports.
+2. **What is idempotency, and where is it here?**
+   - Doing something twice gives the same result as doing it once. A second run on the same day changes nothing.
+3. **What is a checksum?**
+   - A short fingerprint calculated from a file's contents. If one character changes, the fingerprint changes.
+4. **Why use a pretend website in the tests?**
+   - It's fast, works offline, and can misbehave on purpose. We can't ask the real city to send broken data.

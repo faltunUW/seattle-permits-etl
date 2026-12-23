@@ -11,7 +11,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
 # Empty on purpose: each package is added in the step that first needs it (decision D-08).
-dependencies = []
+dependencies = [
+    "requests>=2.32",
+]
 
 # Creates the `permits-etl` command, which calls main() in src/permits_etl/cli.py.
 [project.scripts]
@@ -59,4 +61,6 @@ convention = "google"
 # ---------------------------------------------------------------- pytest
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = ["-ra", "--strict-markers", "--strict-config"]
+# --basetemp keeps temporary test files in the project, because the shared Windows folder can be
+# locked by another program (TROUBLESHOOTING E-003). pytest empties this folder on every run.
+addopts = ["-ra", "--strict-markers", "--strict-config", "--basetemp=.pytest_tmp"]

@@ -1,10 +1,13 @@
 """The command line: turns what you type into a call to the pipeline."""
 
 import argparse
+import logging
 import sys
 from collections.abc import Sequence
+from pathlib import Path
 
 from permits_etl import __version__
+from permits_etl.extract import ExtractError, extract
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -14,7 +17,11 @@ def build_parser() -> argparse.ArgumentParser:
         description="Turn Seattle's building permits into clean, checked, map-ready tables.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    parser.add_argument(
+        "--data-dir", type=Path, default=Path("data"), help="where to keep data (default: data)"
+    )
     commands = parser.add_subparsers(dest="command", required=True)
+    commands.add_parser("extract", help="download today's snapshot of the source data")
     commands.add_parser("run", help="run the whole pipeline")
     return parser
 
@@ -26,10 +33,20 @@ def main(argv: Sequence[str] | None = None) -> int:
         argv: The words typed after the program name. ``None`` means "read them from the terminal";
             tests pass a list instead.
     """
-    build_parser().parse_args(argv)
-    # `run` is the only command so far. Fail loudly until the pipeline exists, so that a scheduled
-    # job can never report success without having done anything.
-    print(
-        "permits-etl run: the pipeline isn't built yet (step 3 adds the download).", file=sys.stderr
-    )
+    args = build_parser().parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%H:%M:%S")
+
+    if args.command == "extract":
+        try:
+            snapshot = extract(args.data_dir)
+        except ExtractError as error:
+            print(f"Download failed: {error}", file=sys.stderr)
+            return 1
+        permits, areas = snapshot.manifest["permits"], snapshot.manifest["neighborhoods"]
+        print(f"{permits['rows']:,} permits and {areas['rows']} neighborhoods in {snapshot.folder}")
+        return 0
+
+    # Fail loudly until every step exists, so that a scheduled job can never report success
+    # without having done the whole job.
+    print("permits-etl run: the full pipeline isn't built yet. Try `extract`.", file=sys.stderr)
     return 1

@@ -7,12 +7,12 @@ missing dates and missing coordinates. This pipeline downloads a dated copy, cle
 neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
 creates duplicates.
 
-> **Status:** early development. The project skeleton works; the pipeline itself is being built step by step.
+> **Status:** early development. The download works; the cleaning steps are being built one by one.
 
 ## Build progress
 
 ```
-███░░░░░░░░░░░░░░░░░  17%   (2 of 12 steps done)
+████░░░░░░░░░░░░░░░░  22%   (step 3 of 12: built; hands-on tasks left)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -22,7 +22,7 @@ are finished.
 |---|---|---|
 | 1 | Scaffold | ✅ Done |
 | 2 | Source profile and data dictionary | ✅ Done |
-| 3 | Extract: dated snapshot and manifest | ⬜ |
+| 3 | Extract: dated snapshot and manifest | 🔄 Built; hands-on tasks left |
 | 4 | Stage: names, types, IDs, fingerprints | ⬜ |
 | 5 | Spatial: points, neighborhoods, flags | ⬜ |
 | 6 | Curate: merge without duplicates | ⬜ |
@@ -54,11 +54,11 @@ will also run fully on your own computer, with no AWS account.
 Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
 
 ```bash
-uv sync                          # create .venv and install the project plus dev tools
-uv run python -m permits_etl run # run the pipeline (not built yet)
-uv run python -m pytest          # run the tests
-uv run ruff check .              # lint
-uv run ruff format .             # format
+uv sync                               # create .venv and install the project plus dev tools
+uv run python -m permits_etl extract  # download today's data (about 30 seconds, 19 MB)
+uv run python -m pytest               # run the tests
+uv run ruff check .                   # lint
+uv run ruff format .                  # format
 ```
 
 ## Data

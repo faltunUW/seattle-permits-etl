@@ -56,3 +56,20 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 
 ### D-12 · Interview notes stay private (2026-12-22)
 - **Decision:** They go in `private/`, which git ignores, as settled in pyography (its D-32).
+
+### D-13 · Save the CSV pages exactly as served (step 3, 2026-12-22)
+- **Decision:** Permits are saved as the CSV pages the city sends, only compressed. Neighborhoods are GeoJSON.
+- **Why:** In CSV every row has all 41 columns. In the city's JSON version, empty columns are left out of a row.
+
+### D-14 · A snapshot is complete or it doesn't exist (step 3, 2026-12-22)
+- **Decision:** Files go into a temporary folder that gets its real name only after every check passes: the row count
+  matches the city's, no permit appears twice, and the city didn't update the data during the download.
+- **Why:** A half-finished download that looks finished is worse than an error, because nobody notices it.
+
+### D-15 · One snapshot per UTC day (step 3, 2026-12-22)
+- **Decision:** A second run on the same day checks the existing files and downloads nothing.
+- **Why:** Raw data is never overwritten. UTC (Q12) means evening runs in Seattle get the next day's date.
+
+### D-16 · Download by code, not by hand (step 3, 2026-12-22)
+- **Decision:** The user considered downloading the file manually and chose code.
+- **Why:** The weekly job has nobody to click a button, and code checks that nothing is missing.

@@ -47,3 +47,53 @@ permits-etl = "permits_etl.cli:main"
 
 📖 [argparse tutorial](https://docs.python.org/3/howto/argparse.html) ·
 [uv projects](https://docs.astral.sh/uv/concepts/projects/)
+
+---
+
+## Step 3 · Extract
+
+**Goal:** an exact, dated copy of the source data that we can prove is complete.
+
+All the code is in `src/permits_etl/extract.py`. Read it in this order:
+
+| Function | Job |
+|---|---|
+| `extract` | The whole story: skip if today's copy exists, download, check, then give the folder its real name |
+| `_download_permits` | Gets the pages and checks them |
+| `_download_neighborhoods` | Gets the 94 shapes and checks them |
+| `verify_snapshot` | Compares every file with its checksum |
+| `_get`, `_save`, `_sha256` | Small helpers: download, compress and save, calculate a checksum |
+
+### What can go wrong, and what catches it
+
+| Problem | Protection |
+|---|---|
+| The server is busy for a moment | `make_session` retries up to 5 times, waiting longer each time |
+| Rows repeat or go missing between pages | A fixed order, plus a check for repeated permit numbers |
+| The download stops early | The row count must equal the city's own count |
+| The city updates the data while we download | Its last-updated time is compared before and after |
+| The map service reports an error as "200 OK" | We count the shapes instead of trusting the status |
+| The program crashes halfway | Only a hidden `.partial-` folder is left, never a real snapshot |
+| Someone edits a raw file later | Its checksum no longer matches |
+
+### Lines worth knowing
+
+```python
+query = {"$limit": page_size, "$offset": offset, "$order": ":id"}
+```
+"Skip `offset` rows, then give me the next `page_size`, always sorted the same way." `:id` is the city's internal row
+number.
+
+```python
+partial.rename(folder)
+```
+The very last line of work. Renaming is one quick action, so the snapshot appears all at once or not at all.
+
+```python
+def extract(data_dir, session=None, now=None, page_size=PAGE_SIZE)
+```
+The optional inputs exist for the tests. They pass in a pretend city website and a fixed date, so the tests take under
+a second and never touch the internet.
+
+📖 [Socrata paging](https://dev.socrata.com/docs/paging.html) · [requests](https://requests.readthedocs.io/) ·
+[pytest fixtures](https://docs.pytest.org/en/stable/how-to/fixtures.html)

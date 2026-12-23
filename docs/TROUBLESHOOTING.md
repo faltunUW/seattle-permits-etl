@@ -9,6 +9,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 |---|---|---|---|
 | [E-001](#e-001--ruff-e501-line-too-long) | `E501 Line too long` | ruff | 1 |
 | [E-002](#e-002--ruff-w292-no-newline-at-end-of-file) | `W292 No newline at end of file` | ruff | 1 |
+| [E-003](#e-003--pytest-permissionerror-on-its-temporary-folder) | `PermissionError: [WinError 5]` · `pytest-of-` | Windows / pytest | 3 |
 
 ## Already known from pyography
 
@@ -35,3 +36,13 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
   one, and git shows `\ No newline at end of file` when it's missing.
 - **Fix:** `uv run ruff format .`
 - **Prevent:** run `uv run ruff format .` after pasting code, or turn on "Insert Final Newline" in VS Code.
+
+### E-003 · Pytest `PermissionError` on its temporary folder
+- **Date / who:** 2026-12-22 · Claude · Step 3
+- **Symptom:** every test that writes files stops with `PermissionError: [WinError 5] Access is denied` on a folder
+  named `pytest-of-<your name>`.
+- **Layer:** Windows. The tests and the code were fine.
+- **Cause:** pytest keeps temporary files in a shared Windows folder. An old copy of that folder can't be opened by
+  the normal account, probably because another program created it.
+- **Fix:** `--basetemp=.pytest_tmp` in `pyproject.toml` gives this project its own folder, which git ignores.
+- **Prevent:** already set for this project. Copy the setting into new projects on this computer.
