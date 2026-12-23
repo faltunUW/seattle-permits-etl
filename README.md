@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-█░░░░░░░░░░░░░░░░░░░  8%   (1 of 12 steps done)
+██░░░░░░░░░░░░░░░░░░  13%   (step 2 of 12: written; hands-on tasks left)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -21,7 +21,7 @@ are finished.
 | # | Step | Status |
 |---|---|---|
 | 1 | Scaffold | ✅ Done |
-| 2 | Source profile and data dictionary | ⬜ |
+| 2 | Source profile and data dictionary | 🔄 Written; hands-on tasks left |
 | 3 | Extract: dated snapshot and manifest | ⬜ |
 | 4 | Stage: names, types, IDs, fingerprints | ⬜ |
 | 5 | Spatial: points, neighborhoods, flags | ⬜ |
@@ -65,6 +65,7 @@ uv run ruff format .             # format
 
 [Seattle Building Permits](https://data.seattle.gov/d/76t5-zqzr) (public domain) and the City of Seattle's
 Neighborhood Map Atlas boundaries (ODC PDDL). No data is stored in this repository; the pipeline downloads it.
+See the [source profile](docs/SOURCE.md) and the [data dictionary](docs/DATA_DICTIONARY.md).
 
 ## How this was built
 

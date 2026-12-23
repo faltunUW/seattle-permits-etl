@@ -54,3 +54,34 @@ Hint: `test_version_option_prints_the_version` already shows how to catch `Syste
    - `argv` is the list of words typed after the program name. `None` means "read them from the terminal".
    - Tests can pass their own list, such as `["run"]`, so they don't need a real terminal.
    - `-> int` says it returns the exit code.
+
+---
+
+## 2026-12-22 · Step 2: Source profile
+
+**Prediction:** check that the permits are authentic by cross-checking them, and that the dataset is up to date.
+
+**How it compared:** both were the right first questions. Authenticity: it's the city's official dataset, and US Census
+housing counts show the same size and direction. Freshness: updated the same day. What the prediction left out: official
+and up-to-date data can still contain mistakes, such as a $3.32 billion hookah lounge.
+
+**What was built:** [`SOURCE.md`](SOURCE.md) and [`DATA_DICTIONARY.md`](DATA_DICTIONARY.md).
+
+### Hands-on: Step 2
+
+**A. Look at the raw data.** Open `data/preview/permits_odd_examples.csv` and `permits_newest_1000.csv`.
+
+**B. Cross-check two permits.** Copy the `link` of two permits into a browser and compare the address and status.
+
+**C. Find one odd thing** that `SOURCE.md` doesn't mention.
+
+### Reference quiz: Step 2
+
+1. **Official data is still wrong sometimes. Why?**
+   - People type it in. The city is a trustworthy source, but that doesn't make every value correct.
+2. **Why compare with the Census if the data comes from the city?**
+   - A check inside the same dataset can't catch a mistake that affects all of it. An independent source can.
+3. **Why keep zip codes as text?**
+   - They're labels, not amounts. As numbers, a code like 02139 would lose its leading zero.
+4. **Why is an empty application date different from 1900-01-01?**
+   - Empty honestly says "unknown". 1900-01-01 looks like a real date and would quietly break averages and charts.
