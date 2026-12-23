@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-██████░░░░░░░░░░░░░░  30%   (step 4 of 12: built and tested; hands-on tasks left)
+██████░░░░░░░░░░░░░░  32%   (step 4 of 12: built and tested; bug hunt left)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -23,7 +23,7 @@ are finished.
 | 1 | Scaffold | ✅ Done |
 | 2 | Source profile and data dictionary | ✅ Done |
 | 3 | Extract: dated snapshot and manifest | ✅ Done |
-| 4 | Stage: names, types, IDs, fingerprints | 🔄 Built and tested; hands-on tasks left |
+| 4 | Stage: names, types, IDs, fingerprints | 🔄 Built and tested; bug hunt left |
 | 5 | Spatial: points, neighborhoods, flags | ⬜ |
 | 6 | Curate: merge without duplicates | ⬜ |
 | 7 | DuckDB and SQL checks | ⬜ |

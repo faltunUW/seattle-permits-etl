@@ -111,3 +111,9 @@ def test_cleaning_before_downloading_explains_what_to_do(
 ) -> None:
     assert main(["--data-dir", str(tmp_path), "stage"]) == 1
     assert "Run `extract` first" in capsys.readouterr().err
+
+
+def test_a_new_status_gives_a_new_fingerprint() -> None:
+    before = clean(raw({"statuscurrent": "Issued"}))
+    after = clean(raw({"statuscurrent": "Completed"}))
+    assert before["fingerprint"].to_pylist() != after["fingerprint"].to_pylist()

@@ -157,6 +157,9 @@ gives exactly the same file.
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-23:** added `test_a_new_status_gives_a_new_fingerprint` from a fill-in-the-blank version.
+> Result: `36 passed`.
+
 ### Reference quiz: Step 4
 
 1. **Why read everything as text first?**
