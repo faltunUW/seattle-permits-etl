@@ -1,0 +1,34 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+*.egg-info
+
+# Virtual environment
+.venv
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Pipeline output: never committed. The leading slash means "only the top-level data folder",
+# so small test samples in tests/data/ are still committed (pyography E-013).
+/data/
+
+# Interview notes: just for me
+/private/
+
+# Secrets: this project never needs them in files, so block the usual suspects
+.env
+.env.*
+.aws/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local Claude Code settings
+.claude/settings.local.json

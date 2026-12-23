@@ -1,0 +1,76 @@
+# seattle-permits-etl
+
+A repeatable data pipeline that turns Seattle's public building permits into clean, checked, map-ready tables.
+
+The city publishes about 195,000 permits, updated daily, with real-world problems: placeholder dates from 1900,
+missing dates and missing coordinates. This pipeline downloads a dated copy, cleans it, tags each permit with its
+neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
+creates duplicates.
+
+> **Status:** early development. The project skeleton works; the pipeline itself is being built step by step.
+
+## Build progress
+
+```
+█░░░░░░░░░░░░░░░░░░░  5%   (step 1 of 12: built; hands-on tasks left)
+```
+
+Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
+are finished.
+
+| # | Step | Status |
+|---|---|---|
+| 1 | Scaffold | 🔄 Built; hands-on tasks left |
+| 2 | Source profile and data dictionary | ⬜ |
+| 3 | Extract: dated snapshot and manifest | ⬜ |
+| 4 | Stage: names, types, IDs, fingerprints | ⬜ |
+| 5 | Spatial: points, neighborhoods, flags | ⬜ |
+| 6 | Curate: merge without duplicates | ⬜ |
+| 7 | DuckDB and SQL checks | ⬜ |
+| 8 | One command, quality report and map | ⬜ |
+| 9 | CI on GitHub Actions | ⬜ |
+| 10 | AWS: S3 storage and keyless login | ⬜ |
+| 11 | Weekly scheduled run | ⬜ |
+| 12 | Wrap-up | ⬜ |
+
+## How it will work
+
+```mermaid
+flowchart LR
+    A[Seattle Open Data] --> B[Raw<br/>dated copy, never edited]
+    B --> C[Staging<br/>clean names, types, dates]
+    C --> D[Curated<br/>map points, neighborhoods, flags]
+    N[94 neighborhoods] --> D
+    D --> E[(DuckDB)]
+    E --> F[SQL checks]
+    F --> G[Quality report and map]
+```
+
+A weekly GitHub Actions job will run the same pipeline and keep its files in a private AWS S3 bucket. The pipeline
+will also run fully on your own computer, with no AWS account.
+
+## Development
+
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
+
+```bash
+uv sync                          # create .venv and install the project plus dev tools
+uv run python -m permits_etl run # run the pipeline (not built yet)
+uv run python -m pytest          # run the tests
+uv run ruff check .              # lint
+uv run ruff format .             # format
+```
+
+## Data
+
+[Seattle Building Permits](https://data.seattle.gov/d/76t5-zqzr) (public domain) and the City of Seattle's
+Neighborhood Map Atlas boundaries (ODC PDDL). No data is stored in this repository; the pipeline downloads it.
+
+## How this was built
+
+Developed with AI pair-programming (Claude Code); design decisions documented in [`docs/`](docs/).
+See [`docs/DECISIONS.md`](docs/DECISIONS.md) for the reasoning and [`docs/PLAN.md`](docs/PLAN.md) for the full plan.
+
+## License
+
+[MIT](LICENSE)

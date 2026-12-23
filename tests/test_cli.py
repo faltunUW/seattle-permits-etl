@@ -1,0 +1,32 @@
+"""The program installs, starts, and answers on the command line."""
+
+import subprocess
+import sys
+
+import pytest
+
+import permits_etl
+from permits_etl.cli import main
+
+
+def test_version_option_prints_the_version(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stop:
+        main(["--version"])
+    assert stop.value.code == 0
+    assert capsys.readouterr().out.strip() == f"permits-etl {permits_etl.__version__}"
+
+
+def test_run_fails_loudly_until_the_pipeline_exists(capsys: pytest.CaptureFixture[str]) -> None:
+    assert main(["run"]) == 1
+    assert "isn't built yet" in capsys.readouterr().err
+
+
+def test_python_dash_m_starts_the_program() -> None:
+    result = subprocess.run(
+        [sys.executable, "-m", "permits_etl", "--version"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0
+    assert result.stdout.startswith("permits-etl ")

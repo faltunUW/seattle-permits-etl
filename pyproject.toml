@@ -1,0 +1,62 @@
+# pyproject.toml: the single config file for building, running, linting and testing the pipeline.
+# Spec: https://packaging.python.org/en/latest/specifications/pyproject-toml/
+
+[project]
+name = "permits-etl"
+version = "0.1.0"
+description = "A repeatable pipeline that turns Seattle's building permits into clean, checked, map-ready tables."
+readme = "README.md"
+authors = [{ name = "Faruk Altun" }]
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+# Empty on purpose: each package is added in the step that first needs it (decision D-08).
+dependencies = []
+
+# Creates the `permits-etl` command, which calls main() in src/permits_etl/cli.py.
+[project.scripts]
+permits-etl = "permits_etl.cli:main"
+
+[project.urls]
+Source = "https://github.com/faltunUW/seattle-permits-etl"
+
+# Tools only developers need.
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.7,<0.12.0"]
+build-backend = "uv_build"
+
+# ---------------------------------------------------------------- ruff (lint + format)
+# Docs: https://docs.astral.sh/ruff/rules/
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle: basic style errors and warnings
+    "F",       # pyflakes: unused imports, undefined names
+    "I",       # isort: sorted imports
+    "B",       # flake8-bugbear: likely bugs
+    "UP",      # pyupgrade: modern syntax for our minimum Python
+    "D",       # pydocstyle: every public function needs a docstring
+    "DTZ",     # datetimes must say their time zone (Q12: run times are UTC)
+    "PTH",     # use pathlib for file paths, so they work on Windows, Mac and Linux
+    "RUF",     # ruff's own rules
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]  # test names explain themselves
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
