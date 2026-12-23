@@ -37,6 +37,9 @@ Expected: 3 tests pass, ruff finds nothing, and the last command says the pipeli
 Hint: `test_version_option_prints_the_version` already shows how to catch `SystemExit` and read its code.
 "No command" means passing an empty list to `main`.
 
+> **Done 2026-12-22:** ran all the commands and added `test_no_command_stops_with_exit_code_2`, using code Claude
+> explained line by line. Result: `4 passed`. Ruff then caught a missing line break at the end of the file (E-002).
+
 ### Reference quiz: Step 1
 
 1. **What is an exit code, and why does `run` return 1 for now?**

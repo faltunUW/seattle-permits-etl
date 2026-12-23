@@ -30,3 +30,9 @@ def test_python_dash_m_starts_the_program() -> None:
     )
     assert result.returncode == 0
     assert result.stdout.startswith("permits-etl ")
+
+
+def test_no_command_stops_with_exit_code_2() -> None:
+    with pytest.raises(SystemExit) as stop:
+        main([])
+    assert stop.value.code == 2

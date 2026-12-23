@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-█░░░░░░░░░░░░░░░░░░░  5%   (step 1 of 12: built; hands-on tasks left)
+█░░░░░░░░░░░░░░░░░░░  8%   (1 of 12 steps done)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -20,7 +20,7 @@ are finished.
 
 | # | Step | Status |
 |---|---|---|
-| 1 | Scaffold | 🔄 Built; hands-on tasks left |
+| 1 | Scaffold | ✅ Done |
 | 2 | Source profile and data dictionary | ⬜ |
 | 3 | Extract: dated snapshot and manifest | ⬜ |
 | 4 | Stage: names, types, IDs, fingerprints | ⬜ |
