@@ -13,6 +13,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-004](#e-004--syntaxerror-invalid-syntax-while-collecting-tests) | `SyntaxError: invalid syntax` · `1 error during collection` | Python / pytest | 3 |
 | [E-005](#e-005--no-module-named-pytest) | `No module named pytest` | terminal | 3 |
 | [E-006](#e-006--syntaxerror-cannot-assign-to-function-call) | `SyntaxError: cannot assign to function call` | Python | 3 |
+| [E-007](#e-007--extra-items-in-the-left-set) | `Extra items in the left set` · `Extra items in the right set` | the test | 5 |
 
 ## How to follow a failing test to the bug
 
@@ -91,3 +92,14 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
 - **Fix:** use a comparison. Here it's `!=` ("is different from").
 - **Prevent:** `=` stores, `==` asks "same?", `!=` asks "different?". Python's "Maybe you meant" is only a guess: `==`
   would have run, but it would have raised the error on every good download.
+
+### E-007 · `Extra items in the left set`
+- **Date / who:** 2026-12-23 · user · Step 5
+- **Symptom:** `AssertionError: assert {'flag_invalid_zip'} == {'add_flags:flag_invalid_zip '}`, then
+  `Extra items in the left set` and `Extra items in the right set`.
+- **Layer:** the test. The code gave the right answer.
+- **Cause:** the expected name had two extras: the function's name in front (`add_flags:`) and a space at the end.
+  Python compares text character by character, so even one space makes two names different.
+- **Fix:** write only the mark's name between the quotes, exactly as the code spells it.
+- **Prevent:** left is what we got, right is what the test expected. Compare the two, and look for spaces before the
+  closing quote.

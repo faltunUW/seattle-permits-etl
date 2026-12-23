@@ -202,6 +202,10 @@ needed a distance (D-23). Our first count of negative days, 83, had looked at on
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-23:** added `test_a_zip_code_that_is_not_five_digits_is_marked` from a fill-in-the-blank version.
+> Result: `56 passed`. On the way, two extras in the expected name made the test fail (E-007): the function's name in
+> front, and a space at the end.
+
 ### Reference quiz: Step 5
 
 1. **What is a spatial join?**

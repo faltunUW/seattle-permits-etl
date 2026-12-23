@@ -168,3 +168,7 @@ def test_running_spatial_before_stage_explains_what_to_do(
 ) -> None:
     assert main(["--data-dir", str(tmp_path), "spatial"]) == 1
     assert "Run `stage` first" in capsys.readouterr().err
+
+
+def test_a_zip_code_that_is_not_five_digits_is_marked() -> None:
+    assert flags_of({"original_zip": "0"}) == {"flag_invalid_zip"}
