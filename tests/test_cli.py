@@ -16,11 +16,6 @@ def test_version_option_prints_the_version(capsys: pytest.CaptureFixture[str]) -
     assert capsys.readouterr().out.strip() == f"permits-etl {permits_etl.__version__}"
 
 
-def test_run_fails_loudly_until_the_pipeline_exists(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["run"]) == 1
-    assert "isn't built yet" in capsys.readouterr().err
-
-
 def test_python_dash_m_starts_the_program() -> None:
     result = subprocess.run(
         [sys.executable, "-m", "permits_etl", "--version"],

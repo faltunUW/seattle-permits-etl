@@ -317,3 +317,59 @@ checks.append(Check(file.stem, question, database.execute(sql).fetchall()))
 `execute` runs the SQL, and `fetchall` brings back every row it found. `file.stem` is the file's name without `.sql`.
 
 📖 [DuckDB: SQL introduction](https://duckdb.org/docs/stable/sql/introduction)
+
+## Step 8 · One command, quality report and map
+
+**Goal:** do the whole job with one command, and get one page that says whether the data can be trusted.
+
+| File | Job |
+|---|---|
+| `src/permits_etl/run.py` | Does the six steps in order, and explains what went wrong if one fails |
+| `src/permits_etl/report.py` | Writes the report and draws the map |
+
+### If something goes wrong
+
+| What failed | What `run` does | Exit code |
+|---|---|---|
+| Nothing | Writes the report and the map | 0 |
+| A check | Finishes the other checks, the report and the map | 1 |
+| A step | Stops, and names the step and the reason. Finished work is kept | 1 |
+
+The steps are like dominoes: each one needs the one before it. The checks are like separate smoke detectors: one going
+off doesn't stop the others.
+
+### Read `report.py` in this order
+
+| Function | Job |
+|---|---|
+| `write_report` | The whole story |
+| `count_rows` and `RowCounts.match` | Was a permit lost between two steps? |
+| `_count_changes` | What's new, updated and removed in this snapshot |
+| `add_density` and `draw_map` | The map |
+| `_build_text` | Puts the page together |
+
+### Lines worth knowing
+
+```python
+_do("stage", lambda: stage(data_dir))
+```
+`lambda:` means "do this later". It hands the step over without starting it, so that `_do` can start it and catch its
+errors.
+
+```python
+raise RunError("\n".join(message)) from error
+```
+Makes a clear error for the user, and `from error` keeps the original one attached for finding the bug.
+
+```python
+return len(same_snapshot) == 1 and len(same_table) == 1
+```
+A set keeps each value once. If all the counts are equal, only one value is left.
+
+```sql
+count(*) FILTER (WHERE deleted_since = snapshot_date)
+```
+Counts only the rows for which the condition is true. One query can then count several things.
+
+📖 [GeoPandas: making maps](https://geopandas.org/en/stable/docs/user_guide/mapping.html) ·
+[Python: errors and exceptions](https://docs.python.org/3/tutorial/errors.html)

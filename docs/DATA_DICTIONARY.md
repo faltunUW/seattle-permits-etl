@@ -92,6 +92,9 @@ descriptions. "Empty" was measured on 2026-12-22 across 194,985 permits.
 `true` means "this permit has the problem". An empty value never counts as a problem, except for missing coordinates.
 Counts are from the 2026-12-23 snapshot of 195,011 permits. In total, 2,801 permits have at least one flag.
 
+**These counts change.** One day later, the city had recalculated its review days, and `flag_negative_days` fell from
+1,560 to 109. The newest counts are always in `data/report/quality_report.md`.
+
 | Column | True when | Permits |
 |---|---|---|
 | `flag_placeholder_date` | Any date is before 1901 | 24 |

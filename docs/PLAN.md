@@ -1,6 +1,6 @@
 # Project 02 — Automated Geospatial ETL Pipeline (Seattle Building Permits)
 
-> **Status:** Planning complete (2026-12-22). Steps 1–7 done. See `JOURNAL.md`.
+> **Status:** Planning complete (2026-12-22). Steps 1–7 done, step 8 built. See `JOURNAL.md`.
 > Source: `Industry_Portfolio_12_Projects_Learning_Order.pdf`, page 2 of 12, in `../../00-geoai-portfolio/`.
 > **Addition approved by the user on 2026-12-20:** an AWS cloud layer, with an S3 data lake and GitHub Actions → AWS login via OIDC. This is not in the PDF; it is covered in §4.
 
@@ -229,7 +229,8 @@ From the PDF, plus the cloud layer:
 │   ├── curate.py         # idempotent merge -> GeoParquet
 │   ├── load.py           # DuckDB load + run SQL checks
 │   ├── checks/*.sql      # uniqueness, row count, freshness, null rates, dates, map points (D-30)
-│   ├── report.py         # QA report
+│   ├── report.py         # QA report and map
+│   ├── run.py            # every step in order
 │   └── storage.py        # local vs S3 target
 ├── tests/ (fixtures/ = tiny hand-made samples, committed)
 ├── data/                 # git-ignored: raw/, curated/, permits.duckdb

@@ -166,3 +166,24 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Decision:** Use DuckDB's official `spatial` add-on for `ST_IsValid` and the other map functions.
 - **Catch:** DuckDB downloads it from its website the first time, so the first run on a new computer needs internet.
 - **Limit:** for a point, "valid" says little. So the check also compares each point with its latitude and longitude.
+
+### D-34 · A failed step stops the run, a failed check doesn't (step 8, 2026-12-24)
+- **Decision:** `run` does the steps in order. If one fails, it says which, why, and what wasn't run. If only a check
+  fails, the other checks, the report and the map are still made, and the run ends with exit code 1.
+- **The user's idea:** one problem shouldn't throw away the rest. That's possible for parts that don't need each other,
+  such as the checks. The steps do need each other: without a cleaned table, there's nothing to put on the map.
+- **Why not continue anyway:** the next step would find last week's file and use it, and the result would look new.
+- **What is kept:** every finished step has saved its file, and the old final table stays as it was. Running again
+  doesn't download today's data twice.
+
+### D-35 · The report counts from the finished files (step 8, 2026-12-24)
+- **Decision:** All numbers come from the database and the files, not from what each step said it did.
+- **Why:** If a step had a mistake, its own count could have it too. It also means that a second run on the same day
+  writes exactly the same report.
+- **The row counts can fail the run** too, even if every check passed.
+
+### D-36 · The map shows permits per square mile (step 8, 2026-12-24)
+- **Decision:** Color shows permits per square mile. The report lists the 10 highest totals next to it.
+- **Why:** On a map of totals, a large neighborhood looks busy just because it's large.
+- **Fixed color groups:** the limits (1,000 to 6,000) never change, so maps from two weeks can be compared.
+- **Tool:** matplotlib, through GeoPandas. The colors get steadily darker, so they also work for color-blind readers.

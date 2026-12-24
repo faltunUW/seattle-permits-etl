@@ -9,7 +9,8 @@ from pathlib import Path
 from permits_etl import __version__
 from permits_etl.curate import CurateError, curate
 from permits_etl.extract import ExtractError, extract
-from permits_etl.load import LoadError, load
+from permits_etl.load import Check, LoadError, load
+from permits_etl.run import RunError, run
 from permits_etl.spatial import SpatialError, add_spatial
 from permits_etl.stage import StageError, stage
 
@@ -30,7 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("spatial", help="add map points, neighborhoods and problem flags")
     commands.add_parser("curate", help="merge the newest snapshot into the final table")
     commands.add_parser("load", help="put the final table in a database and check it with SQL")
-    commands.add_parser("run", help="run the whole pipeline")
+    commands.add_parser("run", help="do all of the above in order, then write the report and map")
     return parser
 
 
@@ -93,19 +94,28 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"Loading failed: {error}", file=sys.stderr)
             return 1
         print(f"{database.rows:,} permits in {database.path}")
-        for check in database.checks:
-            print(f"  {'PASS' if check.passed else 'FAIL'}  {check.question}")
-            if not check.passed:
-                print(f"        {check.name}.sql found {len(check.problems):,}. The first ones:")
-                for row in check.problems[:3]:
-                    print("        " + " | ".join(str(value) for value in row))
+        _print_checks(database.checks)
         # A failed check is a failed run, so that a scheduled job stops here.
         return 0 if database.passed else 1
 
-    # Fail loudly until every step exists, so that a scheduled job can never report success
-    # without having done the whole job.
-    print(
-        "permits-etl run: this isn't built yet. Try the other commands in order.",
-        file=sys.stderr,
-    )
-    return 1
+    # The only command left is `run`.
+    try:
+        result = run(args.data_dir)
+    except RunError as error:
+        print(error, file=sys.stderr)
+        return 1
+    _print_checks(result.database.checks)
+    report = result.report
+    if not report.rows.match:
+        print("  FAIL  The number of permits isn't the same after every step")
+    print("Every check passed." if report.passed else "PROBLEMS FOUND.", f"Report: {report.path}")
+    return 0 if report.passed else 1
+
+
+def _print_checks(checks: list[Check]) -> None:
+    for check in checks:
+        print(f"  {'PASS' if check.passed else 'FAIL'}  {check.question}")
+        if not check.passed:
+            print(f"        {check.name}.sql found {len(check.problems):,}. The first ones:")
+            for row in check.problems[:3]:
+                print("        " + " | ".join(str(value) for value in row))

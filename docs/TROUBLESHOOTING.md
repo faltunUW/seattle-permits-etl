@@ -14,6 +14,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-005](#e-005--no-module-named-pytest) | `No module named pytest` | terminal | 3 |
 | [E-006](#e-006--syntaxerror-cannot-assign-to-function-call) | `SyntaxError: cannot assign to function call` | Python | 3 |
 | [E-007](#e-007--extra-items-in-the-left-set) | `Extra items in the left set` · `Extra items in the right set` | the test | 5 |
+| [E-008](#e-008--ruff-ruf007-prefer-itertoolspairwise) | `RUF007 Prefer itertools.pairwise()` | ruff | 8 |
 
 ## How to follow a failing test to the bug
 
@@ -109,3 +110,11 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
 - **Fix:** write only the mark's name between the quotes, exactly as the code spells it.
 - **Prevent:** left is what we got, right is what the test expected. Compare the two, and look for spaces before the
   closing quote.
+
+### E-008 · ruff `RUF007 Prefer itertools.pairwise()`
+- **Date / who:** 2026-12-24 · Claude · Step 8
+- **Symptom:** `RUF007 Prefer itertools.pairwise() over zip() when iterating over successive pairs` in `report.py`.
+- **Layer:** ruff. The code worked.
+- **Cause:** `zip(limits, limits[1:])` makes pairs of neighbors (1 and 2, 2 and 3, ...). Python has a clearer tool for it.
+- **Fix:** `from itertools import pairwise`, then `pairwise(limits)`.
+- **Prevent:** run `uv run ruff check .` after writing code. It often suggests the simpler way.

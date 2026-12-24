@@ -311,3 +311,48 @@ Each time, exactly the right check failed.
    - To look for the reason. The run still ends as failed, so a scheduled job stops.
 5. **Explain this line:** `HAVING count(*) > 1`
    - It keeps only the groups with more than one row. Grouped by permit number, those are the repeated permits.
+
+## 2026-12-24 · Step 8: One command, quality report and map
+
+**Prediction (user):** if a step fails, say what is wrong. Don't stop everything for one problem: let the other parts
+finish, fix the problem, and then process it all together.
+
+**How it compared:** right for the checks, which don't need each other. All of them run, and the report is still made.
+The steps do need each other, so a failed step stops the run. Finished work is kept, and running again continues.
+
+**What was built:** `permits-etl run`, a quality report, a map, and 15 test cases.
+
+**Result:** the first real update. On a copy of the data, `run` downloaded a second snapshot and finished in 43 seconds:
+
+| | Permits |
+|---|---|
+| New | 26 |
+| Updated | 17,183 |
+| Removed | 0 |
+
+**Why so many updates in one day?** It looked wrong, so the two downloads were compared column by column. The merge was
+right: the city had changed its review-day counts on about 17,000 permits. Only 234 permits had a new status. The city's
+change also fixed most negative day counts, from 1,560 permits to 109.
+
+### Hands-on: Step 8
+
+**A. Run it yourself.** `uv run python -m permits_etl run`, then open `data/report/quality_report.md`.
+
+**B. Write one test** in `tests/test_run.py`:
+
+> There's no internet. The error should name the step that failed: the first one, extract.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 8
+
+1. **Why does a failed step stop the run, but a failed check doesn't?**
+   - The next step needs the file. The checks don't need each other.
+2. **What would happen if `curate` ran after `stage` failed?**
+   - It would use last week's file, and old data would look new.
+3. **Why does the map show permits per square mile?**
+   - Large neighborhoods have more permits just because they're large.
+4. **Why were 17,183 updates checked by hand?**
+   - A surprising number is either a mistake or news. Here it was news: the city recalculated its day counts.
+5. **Explain this line:** `if skipped := STEPS[number:]:`
+   - `:=` stores a value and tests it at once. If any steps are left after this one, they're listed as "Not run".

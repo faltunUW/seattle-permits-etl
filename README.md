@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-███████████░░░░░░░░░  58%   (7 of 12 steps done)
+████████████░░░░░░░░  63%   (7 of 12 steps done, step 8 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -27,11 +27,17 @@ are finished.
 | 5 | Spatial: points, neighborhoods, flags | ✅ Done |
 | 6 | Curate: merge without duplicates | ✅ Done |
 | 7 | DuckDB and SQL checks | ✅ Done |
-| 8 | One command, quality report and map | ⬜ |
+| 8 | One command, quality report and map | 🔨 Built; test and bug hunt to do |
 | 9 | CI on GitHub Actions | ⬜ |
 | 10 | AWS: S3 storage and keyless login | ⬜ |
 | 11 | Weekly scheduled run | ⬜ |
 | 12 | Wrap-up | ⬜ |
+
+## The map
+
+![Seattle building permits per square mile, by neighborhood](docs/images/permits_map.png)
+
+Downtown has by far the most permits for its size. Made by the pipeline from the 2026-12-24 data.
 
 ## How it will work
 
@@ -55,6 +61,13 @@ Requires [uv](https://docs.astral.sh/uv/) and Python 3.12 or newer.
 
 ```bash
 uv sync                               # create .venv and install the project plus dev tools
+uv run python -m permits_etl run      # do everything: download, clean, merge, check and report (under a minute)
+```
+
+The result is `data/permits.duckdb`, plus a quality report and a map in `data/report/`. You can also do one step at a
+time:
+
+```bash
 uv run python -m permits_etl extract  # download today's data (about 30 seconds, 19 MB)
 uv run python -m permits_etl stage    # clean it: names, dates and numbers (about 7 seconds)
 uv run python -m permits_etl spatial  # add map points, neighborhoods and problem flags (about 4 seconds)
