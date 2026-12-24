@@ -1,0 +1,16 @@
+{
+  "Rules": [
+    {
+      "ID": "delete-raw-snapshots-after-90-days",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "raw/" },
+      "Expiration": { "Days": 90 }
+    },
+    {
+      "ID": "clean-up-unfinished-uploads",
+      "Status": "Enabled",
+      "Filter": { "Prefix": "" },
+      "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 7 }
+    }
+  ]
+}

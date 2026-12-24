@@ -16,6 +16,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-007](#e-007--extra-items-in-the-left-set) | `Extra items in the left set` · `Extra items in the right set` | the test | 5 |
 | [E-008](#e-008--ruff-ruf007-prefer-itertoolspairwise) | `RUF007 Prefer itertools.pairwise()` | ruff | 8 |
 | [E-009](#e-009--a-random-test-fails-with-no-files-found) | `No files found that match the pattern` · `.pytest_tmp` | pytest | 8 |
+| [E-010](#e-010--aws-unknown-options) | `Unknown options: BlockPublicPolicy=true` | PowerShell | 10 |
 
 ## How to follow a failing test to the bug
 
@@ -130,3 +131,11 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
   starting two runs together on purpose: both failed.
 - **Fix:** wait until the other run is finished, and run the tests again.
 - **Prevent:** one run at a time. A second one needs a folder of its own: `--basetemp=<another folder>`.
+
+### E-010 · aws `Unknown options`
+- **Date / who:** 2026-12-24 · Claude · Step 10, before the guide was used
+- **Symptom:** `Unknown options: BlockPublicPolicy=true, RestrictPublicBuckets=true, ...` from `aws s3api`.
+- **Layer:** PowerShell. The AWS command was right.
+- **Cause:** in PowerShell, a comma makes a list. `a=true,b=true` was cut into separate pieces.
+- **Fix:** put the whole value in double quotes: `"a=true,b=true"`.
+- **Prevent:** quote every value that contains a comma. AWS's own examples are written for Linux, where it isn't needed.

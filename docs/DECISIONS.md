@@ -205,3 +205,24 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Why:** GitHub tests the same package versions as we use. A forgotten update of `uv.lock` is noticed at once.
 - **Not included:** the real download. The tests use a pretend city, so a slow city website can't make the check fail.
   They do need the internet once, for DuckDB's map add-on (D-33).
+
+### D-40 · AWS's free plan (step 10, 2026-12-24)
+- **Decision:** Recommend the free plan, which can't charge the card. It ends after 6 months, or when the credits run out.
+- **Why:** Our files cost less than a cent a month, so the credits won't run out. What we give up is time: the weekly job
+  stops when the plan ends, unless the user switches to the paid plan.
+- **Sign-up:** the "advanced" one. The simpler new one doesn't let us choose the region.
+
+### D-41 · No access keys, not even on our own computer (step 10, 2026-12-24)
+- **Decision:** The user signs in with `aws login`, which gives a pass for at most 12 hours. GitHub uses OIDC (Q8).
+- **Why:** An access key works until someone deletes it, so a leaked key is a big problem. A pass ends by itself.
+
+### D-42 · The role trusts one exact badge (step 10, 2026-12-24)
+- **Decision:** Only the `main` branch of this repository, written with GitHub's numbers for the owner and the repository.
+- **Why the numbers:** repositories made after 2026-07-15 use this new format, so rules from older tutorials don't match.
+  The numbers never change. A stranger who takes over an old name can't get in.
+- **What it may do:** list one bucket, and read and write under `raw/` and `curated/`. It can't delete anything.
+
+### D-43 · The AWS account number stays out of the repository (step 10, 2026-12-24)
+- **Decision:** The committed rule files say `ACCOUNT_ID` and `BUCKET_NAME`. The filled-in ones go to `private/`. GitHub
+  keeps the real names as secrets.
+- **Why secrets:** they aren't passwords, but this repository's logs are public, and GitHub hides secrets in them.

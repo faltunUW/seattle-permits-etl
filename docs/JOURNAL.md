@@ -408,3 +408,9 @@ change also fixed most negative day counts, from 1,560 permits to 109.
    - The long code always means the same version. A name can later point to different code.
 5. **Explain this line:** `fail-fast: false`
    - If one computer fails, the others still finish, so we see every problem at once.
+
+## 2026-12-24 · Step 10: AWS storage and keyless login (in progress)
+
+**Built so far:** [`AWS_SETUP.md`](AWS_SETUP.md) and the rule files in `aws/`. The commands were tried against a pretend
+AWS (moto) on this computer. That found one mistake before the user could hit it (E-010). Still to do: the real account,
+the bucket, the role, and the upload code.

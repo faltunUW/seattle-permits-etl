@@ -1,6 +1,6 @@
 # Project 02 — Automated Geospatial ETL Pipeline (Seattle Building Permits)
 
-> **Status:** Planning complete (2026-12-22). Steps 1–9 done. See `JOURNAL.md`.
+> **Status:** Planning complete (2026-12-22). Steps 1–9 done, step 10 started. See `JOURNAL.md`.
 > Source: `Industry_Portfolio_12_Projects_Learning_Order.pdf`, page 2 of 12, in `../../00-geoai-portfolio/`.
 > **Addition approved by the user on 2026-12-20:** an AWS cloud layer, with an S3 data lake and GitHub Actions → AWS login via OIDC. This is not in the PDF; it is covered in §4.
 
