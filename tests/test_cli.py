@@ -31,3 +31,10 @@ def test_no_command_stops_with_exit_code_2() -> None:
     with pytest.raises(SystemExit) as stop:
         main([])
     assert stop.value.code == 2
+
+
+def test_help_mentions_the_run_command(capsys: pytest.CaptureFixture[str]) -> None:
+    with pytest.raises(SystemExit) as stop:
+        main(["--help"])
+    assert stop.value.code == 0
+    assert "run" in capsys.readouterr().out

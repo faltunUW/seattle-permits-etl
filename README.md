@@ -14,7 +14,7 @@ creates duplicates.
 ## Build progress
 
 ```
-██████████████░░░░░░  72%   (8 of 12 steps done, step 9 in progress)
+██████████████░░░░░░  73%   (8 of 12 steps done, step 9 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -30,7 +30,7 @@ are finished.
 | 6 | Curate: merge without duplicates | ✅ Done |
 | 7 | DuckDB and SQL checks | ✅ Done |
 | 8 | One command, quality report and map | ✅ Done |
-| 9 | CI on GitHub Actions | 🔨 Built; test and bug hunt to do |
+| 9 | CI on GitHub Actions | 🔨 Built and tested; bug hunt to do |
 | 10 | AWS: S3 storage and keyless login | ⬜ |
 | 11 | Weekly scheduled run | ⬜ |
 | 12 | Wrap-up | ⬜ |

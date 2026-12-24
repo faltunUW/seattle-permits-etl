@@ -388,6 +388,10 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-24:** looked at a real run, and asked where the three computers come from (GitHub lends them,
+> and deletes them after each run). Added `test_help_mentions_the_run_command` from a fill-in-the-blank version.
+> Result: `110 passed`.
+
 ### Reference quiz: Step 9
 
 1. **Why test on another computer?**
