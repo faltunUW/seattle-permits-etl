@@ -28,8 +28,11 @@ New customers get $100 in credits and choose one of two plans:
 | Ends | After 6 months, or when the credits are used up | Never |
 | When it ends | The account closes. The data is deleted after 90 more days | |
 
-**We choose the free plan.** You can switch to paid later, but you can't switch back. The weekly job stops when the plan
-ends. Everything on your own computer and on GitHub keeps working.
+**This project's account is on the paid plan.** The credits are used first, and our files cost less than a cent a month.
+The account stays open, so the weekly job can keep running. But the card can be charged, so MFA, the budget alerts and
+the rule "no access keys" matter even more.
+
+Following this guide yourself? The free plan is the safer start. You can switch from free to paid, but not back.
 
 ---
 
@@ -44,7 +47,7 @@ You need an email address, a phone, a payment card, a password manager, and an a
    signs you in with a Builder ID, and doesn't let you choose where your files are kept.
 2. Enter your email and an account name, such as `permits-portfolio`. Type the code that AWS emails you.
 3. Choose a long, new password. Let the password manager make and save it.
-4. Choose the **Free** plan.
+4. Choose a plan (see [What it costs](#what-it-costs)).
 5. Enter your contact details, your card, and the code sent to your phone.
 6. If it asks about support, choose the free one, **Basic**.
 7. Wait for the email that says the account is ready. It usually takes a few minutes, but can take up to 24 hours.
@@ -62,6 +65,7 @@ You need an email address, a phone, a payment card, a password manager, and an a
 12. Search for **Budgets** at the top, and open **Billing and Cost Management → Budgets**.
 13. **Create budget** → **Use a template (simplified)** → **Monthly cost budget**.
 14. Amount: `5` dollars. Enter your email, then **Create budget**.
+15. Make a second one with the template **Zero spend budget**. It warns you as soon as you spend more than the free limits.
 
 > A budget only sends an email. It doesn't stop any spending.
 

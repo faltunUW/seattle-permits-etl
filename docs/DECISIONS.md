@@ -206,10 +206,12 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Not included:** the real download. The tests use a pretend city, so a slow city website can't make the check fail.
   They do need the internet once, for DuckDB's map add-on (D-33).
 
-### D-40 · AWS's free plan (step 10, 2026-12-24)
-- **Decision:** Recommend the free plan, which can't charge the card. It ends after 6 months, or when the credits run out.
-- **Why:** Our files cost less than a cent a month, so the credits won't run out. What we give up is time: the weekly job
-  stops when the plan ends, unless the user switches to the paid plan.
+### D-40 · AWS's paid plan, with two spending alarms (step 10, 2026-12-24)
+- **Decision:** The account is on the paid plan. The free plan was recommended, because it can't charge the card, but the
+  other button was clicked by mistake, and AWS doesn't allow a switch from paid to free.
+- **Why it's fine:** Our files cost less than a cent a month, and the credits are used first. The account also doesn't
+  close after 6 months, so the weekly job can keep running.
+- **To limit the risk:** a budget alert at $5 and one for any spending above the free limits, MFA, and no access keys.
 - **Sign-up:** the "advanced" one. The simpler new one doesn't let us choose the region.
 
 ### D-41 · No access keys, not even on our own computer (step 10, 2026-12-24)
