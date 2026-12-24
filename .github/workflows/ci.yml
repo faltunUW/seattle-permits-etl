@@ -1,0 +1,57 @@
+# CI: check the code on clean computers at GitHub, every time it's pushed.
+# Docs: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch: # adds a "Run workflow" button on the Actions page
+
+# This job only needs to read the code, so it gets no other rights.
+permissions:
+  contents: read
+
+# If a newer push arrives, stop checking the older one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.os }}, Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false # if one computer fails, let the others finish
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.12", "3.13"] # the oldest version we support, and the one we develop on
+        include:
+          - os: windows-latest
+            python: "3.13"
+
+    steps:
+      # The long codes are exact versions. A name like "v7" could later point to different code.
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: ${{ matrix.python }}
+          enable-cache: true
+
+      - name: Install the exact packages from uv.lock
+        run: uv sync --locked
+
+      - name: Look for mistakes (ruff)
+        run: uv run ruff check .
+
+      - name: Check the layout of the code (ruff)
+        run: uv run ruff format --check .
+
+      - name: Run the tests
+        run: uv run python -m pytest
