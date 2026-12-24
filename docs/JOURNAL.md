@@ -346,6 +346,10 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 
 > **A and B done 2026-12-24:** the first real update in the final table: 26 new and 17,183 updated permits, and every
 > check passed. Added `test_no_internet_names_the_download_step` from a fill-in-the-blank version. Result: `109 passed`.
+>
+> **C done 2026-12-24:** the planted bug was `STEPS[number - 1:]` instead of `STEPS[number:]`, an off-by-one error. The
+> message listed `stage` as "not run", although it ran and failed. Two test runs at the same time also caused a
+> confusing failure that had nothing to do with the code (E-009).
 
 ### Reference quiz: Step 8
 

@@ -15,6 +15,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-006](#e-006--syntaxerror-cannot-assign-to-function-call) | `SyntaxError: cannot assign to function call` | Python | 3 |
 | [E-007](#e-007--extra-items-in-the-left-set) | `Extra items in the left set` · `Extra items in the right set` | the test | 5 |
 | [E-008](#e-008--ruff-ruf007-prefer-itertoolspairwise) | `RUF007 Prefer itertools.pairwise()` | ruff | 8 |
+| [E-009](#e-009--a-random-test-fails-with-no-files-found) | `No files found that match the pattern` · `.pytest_tmp` | pytest | 8 |
 
 ## How to follow a failing test to the bug
 
@@ -118,3 +119,14 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
 - **Cause:** `zip(limits, limits[1:])` makes pairs of neighbors (1 and 2, 2 and 3, ...). Python has a clearer tool for it.
 - **Fix:** `from itertools import pairwise`, then `pairwise(limits)`.
 - **Prevent:** run `uv run ruff check .` after writing code. It often suggests the simpler way.
+
+### E-009 · A random test fails with `No files found`
+- **Date / who:** 2026-12-24 · user and Claude · Step 8
+- **Symptom:** one test fails with `IO Error: No files found that match the pattern ".../.pytest_tmp/..."`. The next run
+  passes, or a different test fails, although no code changed.
+- **Layer:** pytest. The code and the test were fine.
+- **Cause:** two test runs at the same time, one by the user and one by Claude. Both use the folder `.pytest_tmp`, and
+  each run empties it when it starts. So the second run deleted files that the first one was still using. Proven by
+  starting two runs together on purpose: both failed.
+- **Fix:** wait until the other run is finished, and run the tests again.
+- **Prevent:** one run at a time. A second one needs a folder of its own: `--basetemp=<another folder>`.
