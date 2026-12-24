@@ -247,6 +247,8 @@ changed, 3 removed. The merge found exactly those, and no other permit changed.
 
 > Week 1 has permit A. Week 2 has A and a new permit, B. The final table should have both, and 1 should count as added.
 
+**Test result (user):** `1` new permit, and both `A` and `B` in the table. 68 tests pass.
+
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
 ### Reference quiz: Step 6

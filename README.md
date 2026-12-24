@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-█████████░░░░░░░░░░░  47%   (5 of 12 steps done, step 6 in progress)
+█████████░░░░░░░░░░░  48%   (5 of 12 steps done, step 6 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -25,7 +25,7 @@ are finished.
 | 3 | Extract: dated snapshot and manifest | ✅ Done |
 | 4 | Stage: names, types, IDs, fingerprints | ✅ Done |
 | 5 | Spatial: points, neighborhoods, flags | ✅ Done |
-| 6 | Curate: merge without duplicates | 🔨 Built; test and bug hunt to do |
+| 6 | Curate: merge without duplicates | 🔨 Built and tested; bug hunt to do |
 | 7 | DuckDB and SQL checks | ⬜ |
 | 8 | One command, quality report and map | ⬜ |
 | 9 | CI on GitHub Actions | ⬜ |

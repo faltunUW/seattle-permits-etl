@@ -152,3 +152,11 @@ def test_forgetting_the_spatial_step_explains_what_to_do(
 
     assert main(["--data-dir", str(tmp_path), "curate"]) == 1
     assert "Run `spatial` first" in capsys.readouterr().err
+
+
+def test_a_new_permit_is_added_next_to_the_old_one() -> None:
+    first = merge_permits(None, snapshot(permit("A")), WEEK_1)
+    second = merge_permits(first.table, snapshot(permit("A"), permit("B")), WEEK_2)
+
+    assert second.added == 1
+    assert second.table["record_id"].tolist() == ["A", "B"]
