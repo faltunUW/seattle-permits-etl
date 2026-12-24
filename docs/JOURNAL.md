@@ -344,6 +344,9 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-24:** the first real update in the final table: 26 new and 17,183 updated permits, and every
+> check passed. Added `test_no_internet_names_the_download_step` from a fill-in-the-blank version. Result: `109 passed`.
+
 ### Reference quiz: Step 8
 
 1. **Why does a failed step stop the run, but a failed check doesn't?**

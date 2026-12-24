@@ -228,3 +228,12 @@ def test_the_command_reports_the_result(
     printed = capsys.readouterr().out
     assert ("Every check passed." in printed) == (exit_code == 0)
     assert ("PROBLEMS FOUND." in printed) == (exit_code == 1)
+
+
+def test_no_internet_names_the_download_step(tmp_path: Path) -> None:
+    city = FakeCity(WEEK_1, permit("A"))
+    city.is_online = False
+
+    with pytest.raises(RunError) as failure:
+        run(tmp_path, city, WEEK_1)
+    assert str(failure.value).startswith("Step 1 of 6 (extract) failed")
