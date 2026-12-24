@@ -294,6 +294,10 @@ Each time, exactly the right check failed.
 
 > **A and B done 2026-12-24:** ran `load`, and added `test_old_data_is_found` from a fill-in-the-blank version.
 > Result: `94 passed`.
+>
+> **C done 2026-12-24, step by step with hints:** the planted bug was `<` instead of `<>` in
+> `row_count_matches_download.sql`, so the check noticed missing permits but not extra ones. Two things to remember: an
+> `AssertionError` means the code ran but gave a different answer, and `!=` means the same as `<>` in DuckDB.
 
 ### Reference quiz: Step 7
 

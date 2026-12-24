@@ -295,7 +295,7 @@ good news.
 | `GROUP BY` | Make one pile per value |
 | `HAVING` | Like `WHERE`, but for the piles |
 | `count(*)` | How many rows |
-| `<>` | Is different from (Python's `!=`) |
+| `<>` | Is different from (Python's `!=`, which also works in DuckDB) |
 | `=` | Is the same as (Python's `==`) |
 
 ### Lines worth knowing
