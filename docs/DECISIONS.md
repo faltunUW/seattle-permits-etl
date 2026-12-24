@@ -187,3 +187,21 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Why:** On a map of totals, a large neighborhood looks busy just because it's large.
 - **Fixed color groups:** the limits (1,000 to 6,000) never change, so maps from two weeks can be compared.
 - **Tool:** matplotlib, through GeoPandas. The colors get steadily darker, so they also work for color-blind readers.
+
+### D-37 · GitHub checks every push on three computers (step 9, 2026-12-24)
+- **Decision:** ruff and all tests run on Linux with Python 3.12 and 3.13, and on Windows with 3.13.
+- **Why these:** 3.12 is the oldest version we promise to support, and 3.13 is the one we develop on. The weekly job will
+  run on Linux, and the user works on Windows.
+- **Cost:** nothing. GitHub Actions is free for public repositories on its standard computers.
+
+### D-38 · The check gets as few rights as possible (step 9, 2026-12-24)
+- **Decision:** The job may only read the code. The two building blocks from other people are fixed to an exact version by
+  its long code, not by a name such as `v7`.
+- **Why:** A name can later point to different code. This matters even more from step 10, when a job logs in to AWS.
+- **Catch:** updates don't arrive by themselves. We have to change the codes.
+
+### D-39 · CI installs exactly what `uv.lock` says (step 9, 2026-12-24)
+- **Decision:** `uv sync --locked`, which fails if `uv.lock` doesn't match `pyproject.toml`.
+- **Why:** GitHub tests the same package versions as we use. A forgotten update of `uv.lock` is noticed at once.
+- **Not included:** the real download. The tests use a pretend city, so a slow city website can't make the check fail.
+  They do need the internet once, for DuckDB's map add-on (D-33).

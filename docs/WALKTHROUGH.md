@@ -373,3 +373,49 @@ Counts only the rows for which the condition is true. One query can then count s
 
 📖 [GeoPandas: making maps](https://geopandas.org/en/stable/docs/user_guide/mapping.html) ·
 [Python: errors and exceptions](https://docs.python.org/3/tutorial/errors.html)
+
+## Step 9 · CI on GitHub Actions
+
+**Goal:** every push is checked by clean computers at GitHub, so a mistake can't hide on ours.
+
+**CI** means continuous integration: checking every change right away, automatically. The whole step is one file,
+`.github/workflows/ci.yml`. GitHub reads every file in that folder.
+
+### Why another computer?
+
+Think of a recipe that works in your own kitchen. A friend tries it at home and finds that you forgot to write down the
+salt, because it was already on your counter. A clean computer finds the same kind of mistake: a file that was never
+committed, a package that was never listed, or something that only works on Windows.
+
+### Words in the file
+
+| Word | Meaning |
+|---|---|
+| `on` | When to run: at a push, a pull request, or a click on the button |
+| `jobs` | What to do. We have one job, called `check` |
+| `runs-on` | Which kind of computer. `ubuntu` is a kind of Linux |
+| `matrix` | Do the same job on several computers |
+| `steps` | The commands, one after the other. If one fails, the rest is skipped |
+| `uses` | A ready-made step that someone else wrote |
+| `run` | A command, exactly as we type it in the terminal |
+| `permissions` | What the job may do. Ours may only read |
+
+### Lines worth knowing
+
+```yaml
+fail-fast: false
+```
+"If one computer fails, let the others finish." The same idea as our SQL checks: they don't need each other.
+
+```yaml
+- run: uv sync --locked
+```
+Installs exactly the versions in `uv.lock`, and fails if that file is out of date.
+
+### How does GitHub know that something failed?
+
+By the **exit code**. Every program ends with a number: 0 means success, anything else means failure. `pytest` and `ruff`
+do this too, just like our own `permits-etl`.
+
+📖 [GitHub Actions: workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) ·
+[uv: using uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)

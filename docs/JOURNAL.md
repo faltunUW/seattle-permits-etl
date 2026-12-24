@@ -363,3 +363,40 @@ change also fixed most negative day counts, from 1,560 permits to 109.
    - A surprising number is either a mistake or news. Here it was news: the city recalculated its day counts.
 5. **Explain this line:** `if skipped := STEPS[number:]:`
    - `:=` stores a value and tests it at once. If any steps are left after this one, they're listed as "Not run".
+
+## 2026-12-24 · Step 9: CI on GitHub Actions
+
+**Prediction (user):** skipped.
+
+**What was built:** `.github/workflows/ci.yml`, and a badge in the README that shows whether the last check passed.
+
+**Result:** passed on the first run, in about one minute. All 109 tests ran on each computer:
+
+| Computer | Python | Tests took |
+|---|---|---|
+| Linux | 3.12 | 23 seconds |
+| Linux | 3.13 | 14 seconds |
+| Windows | 3.13 | 28 seconds |
+
+### Hands-on: Step 9
+
+**A. Look at a real run.** Open the Actions page of the repository, and find the step that ran the tests.
+
+**B. Write one test** in `tests/test_cli.py`:
+
+> Asking for help should succeed, and the help text should mention the `run` command.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 9
+
+1. **Why test on another computer?**
+   - To find things that only work on ours: a file that wasn't committed, a missing package, or Windows-only code.
+2. **How does GitHub know that a step failed?**
+   - By its exit code. 0 is success, and anything else is failure.
+3. **Why may the job only read?**
+   - It doesn't need more. If something goes wrong, it can't do much harm.
+4. **Why use the long code and not `v7`?**
+   - The long code always means the same version. A name can later point to different code.
+5. **Explain this line:** `fail-fast: false`
+   - If one computer fails, the others still finish, so we see every problem at once.

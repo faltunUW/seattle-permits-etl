@@ -1,5 +1,7 @@
 # seattle-permits-etl
 
+[![CI](https://github.com/faltunUW/seattle-permits-etl/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faltunUW/seattle-permits-etl/actions/workflows/ci.yml)
+
 A repeatable data pipeline that turns Seattle's public building permits into clean, checked, map-ready tables.
 
 The city publishes about 195,000 permits, updated daily, with real-world problems: placeholder dates from 1900,
@@ -7,12 +9,12 @@ missing dates and missing coordinates. This pipeline downloads a dated copy, cle
 neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
 creates duplicates.
 
-> **Status:** early development. The download, the cleaning, the neighborhood matching and the merge work; the rest is being built step by step.
+> **Status:** the full pipeline works on your own computer with one command. The AWS storage and the weekly run are being built.
 
 ## Build progress
 
 ```
-█████████████░░░░░░░  67%   (8 of 12 steps done)
+██████████████░░░░░░  72%   (8 of 12 steps done, step 9 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -28,7 +30,7 @@ are finished.
 | 6 | Curate: merge without duplicates | ✅ Done |
 | 7 | DuckDB and SQL checks | ✅ Done |
 | 8 | One command, quality report and map | ✅ Done |
-| 9 | CI on GitHub Actions | ⬜ |
+| 9 | CI on GitHub Actions | 🔨 Built; test and bug hunt to do |
 | 10 | AWS: S3 storage and keyless login | ⬜ |
 | 11 | Weekly scheduled run | ⬜ |
 | 12 | Wrap-up | ⬜ |
