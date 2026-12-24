@@ -292,6 +292,9 @@ Each time, exactly the right check failed.
 
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
 
+> **A and B done 2026-12-24:** ran `load`, and added `test_old_data_is_found` from a fill-in-the-blank version.
+> Result: `94 passed`.
+
 ### Reference quiz: Step 7
 
 1. **Why does a check select the wrong rows, and not the right ones?**

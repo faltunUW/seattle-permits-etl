@@ -189,3 +189,8 @@ def test_forgetting_the_curate_step_explains_what_to_do(
 ) -> None:
     assert main(["--data-dir", str(tmp_path), "load"]) == 1
     assert "Run `curate` first" in capsys.readouterr().err
+
+
+def test_old_data_is_found(tmp_path: Path) -> None:
+    save(tmp_path, permit("A"), city_updated="2026-11-21")
+    assert failed(load(tmp_path, TODAY)) == ["data_is_up_to_date"]
