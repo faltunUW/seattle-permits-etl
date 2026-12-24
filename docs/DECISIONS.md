@@ -206,13 +206,11 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Not included:** the real download. The tests use a pretend city, so a slow city website can't make the check fail.
   They do need the internet once, for DuckDB's map add-on (D-33).
 
-### D-40 · AWS's paid plan, with two spending alarms (step 10, 2026-12-24)
-- **Decision:** The account is on the paid plan. The free plan was recommended, because it can't charge the card, but the
-  other button was clicked by mistake, and AWS doesn't allow a switch from paid to free.
-- **Why it's fine:** Our files cost less than a cent a month, and the credits are used first. The account also doesn't
-  close after 6 months, so the weekly job can keep running.
+### D-40 · Real AWS, with two spending alarms (step 10, 2026-12-24)
+- **Decision:** Use a real AWS account. The user accepts a cost of about a cent a month.
+- **The plan:** the paid plan was clicked by mistake during the sign-up. Which plan the account ended up on is still to be
+  checked. Our files cost less than a cent a month either way. The free plan would close the account after 6 months.
 - **To limit the risk:** a budget alert at $5 and one for any spending above the free limits, MFA, and no access keys.
-- **Sign-up:** the "advanced" one. The simpler new one doesn't let us choose the region.
 
 ### D-41 · No access keys, not even on our own computer (step 10, 2026-12-24)
 - **Decision:** The user signs in with `aws login`, which gives a pass for at most 12 hours. GitHub uses OIDC (Q8).
@@ -228,3 +226,10 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Decision:** The committed rule files say `ACCOUNT_ID` and `BUCKET_NAME`. The filled-in ones go to `private/`. GitHub
   keeps the real names as secrets.
 - **Why secrets:** they aren't passwords, but this repository's logs are public, and GitHub hides secrets in them.
+
+### D-44 · The new kind of AWS account, in Ohio (step 10, 2026-12-24)
+- **Decision:** Use the account as AWS made it: the "new AWS experience", with files in Ohio (`us-east-2`). This replaces
+  the region in Q9 (`us-west-2`).
+- **Why:** AWS chooses the region for this kind of account. The storage prices are the same as in Oregon, and a weekly job
+  doesn't notice the distance.
+- **What gets simpler:** there's no root user to lock away, and no separate everyday login to make.

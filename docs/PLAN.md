@@ -54,7 +54,7 @@ These are carried from the portfolio level (settled 2026-11-23) or decided on 20
 | **Q6 Repo (2026-12-22)** | Public GitHub repo **`seattle-permits-etl`** (name free on the user's account, checked 2026-12-22), **MIT** license, built in `02-seattle-permits-etl/`. |
 | **Q7 What goes to S3 (2026-12-22)** | Raw snapshots (gzipped) and the curated GeoParquet. The DuckDB file stays local; the QA report is a CI download. Uploads use `boto3`; reads use DuckDB `httpfs`. |
 | **Q8 AWS login (2026-12-22)** | GitHub **OIDC** → one IAM role, trusted only for this repo's `main` branch, allowed only `s3:ListBucket`, `s3:GetObject` and `s3:PutObject` on this one bucket. No stored keys. |
-| **Q9 Region and cost (2026-12-22)** | `us-west-2`; a $5 monthly budget alert (it warns, it does not stop spending); a lifecycle rule deletes raw snapshots after 90 days. Trade-off: no rebuilding from S3 snapshots older than that. |
+| **Q9 Region and cost (2026-12-22)** | `us-east-2` (was `us-west-2`, changed by D-44); a $5 monthly budget alert (it warns, it does not stop spending); a lifecycle rule deletes raw snapshots after 90 days. Trade-off: no rebuilding from S3 snapshots older than that. |
 | **Q10 AWS setup (2026-12-22)** | The user creates the account and its security settings, then runs AWS CLI commands explained in `docs/AWS_SETUP.md`. Infrastructure as code waits for Project 12. |
 | **Q11 CRS (2026-12-22)** | Curated geometry is stored in **EPSG:4326** (latitude/longitude). No distance math is needed in this project. |
 | **Q12 Dates (2026-12-22)** | Permit dates are plain dates; fetch and run times are UTC. |
@@ -116,7 +116,7 @@ GitHub Actions (weekly) ──OIDC──▶ IAM role (only this repo, only this 
 - **Local mode is the default.** `--target local` writes to `data/` and needs no AWS. `--target s3` also uploads to the bucket. Anyone who clones the repo can run it, and the project still works if the AWS account lapses.
 - **What the user does themselves:** Claude never handles credentials, payment details or console sign-ins.
   - Create the AWS account.
-  - Turn on MFA (two-step login) for the root user.
+  - Turn on MFA (two-step login) for the account.
   - Create a separate everyday admin login for themselves.
   - Set a budget alert.
   - Install and configure the AWS CLI.

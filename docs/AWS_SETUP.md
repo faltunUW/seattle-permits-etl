@@ -14,7 +14,7 @@ and GitHub documentation on 2026-12-24. Websites change, so a button may have a 
 
 ## What it costs
 
-| What | Price in Oregon (`us-west-2`) | We use | Per month |
+| What | Price in Ohio (`us-east-2`) | We use | Per month |
 |---|---|---|---|
 | Storage | $0.023 per GB | about 0.3 GB | less than $0.01 |
 | Uploading or listing | $0.005 per 1,000 requests | a few dozen | less than $0.01 |
@@ -28,65 +28,44 @@ New customers get $100 in credits and choose one of two plans:
 | Ends | After 6 months, or when the credits are used up | Never |
 | When it ends | The account closes. The data is deleted after 90 more days | |
 
-**This project's account is on the paid plan.** The credits are used first, and our files cost less than a cent a month.
-The account stays open, so the weekly job can keep running. But the card can be charged, so MFA, the budget alerts and
-the rule "no access keys" matter even more.
-
-Following this guide yourself? The free plan is the safer start. You can switch from free to paid, but not back.
+Our files cost less than a cent a month on either plan. You can switch from free to paid, but not back. To see which plan
+you have, open [AWS Settings](https://settings.aws.com) → **Billing**. An **Upgrade** button means the free plan.
 
 ---
 
-## Part 1 · The account (you, about 20 minutes)
+## Part 1 · The account (you, about 15 minutes)
 
-You need an email address, a phone, a payment card, a password manager, and an authenticator app on your phone.
+AWS has two kinds of accounts. This guide is for the **new AWS experience**: you sign in with your own email or with
+Google, and AWS chooses the region from your address (for the US, Ohio). There's no "root user".
 
-**Create it**
+**Check it**
 
-1. Open the [AWS sign-up page](https://signin.aws.amazon.com/signup?request_type=register). AWS has two ways to sign up.
-   We need the full one, called **Sign up for AWS (advanced)**. It asks for a **root user email address**. The other one
-   signs you in with a Builder ID, and doesn't let you choose where your files are kept.
-2. Enter your email and an account name, such as `permits-portfolio`. Type the code that AWS emails you.
-3. Choose a long, new password. Let the password manager make and save it.
-4. Choose a plan (see [What it costs](#what-it-costs)).
-5. Enter your contact details, your card, and the code sent to your phone.
-6. If it asks about support, choose the free one, **Basic**.
-7. Wait for the email that says the account is ready. It usually takes a few minutes, but can take up to 24 hours.
+1. Open [AWS Settings](https://settings.aws.com) → **Project** → **Additional Info**. The region should be `us-east-2`. If
+   yours is different, use yours wherever this guide says `us-east-2`.
+2. Open **Billing**, and see which plan you have. Don't click **Upgrade** or **Activate advanced features**: neither can
+   be undone, and we don't need them.
 
 **Protect it**
 
-8. Sign in at [console.aws.amazon.com](https://console.aws.amazon.com/) as the **root user**.
-9. Click your account name (top right) → **Security credentials**.
-10. Under **Multi-factor authentication (MFA)**, choose **Assign MFA device** → **Authenticator app**. Scan the code with
-    your phone, and type two codes in a row.
-11. On the same page, check that **Access keys** is empty. Leave it empty.
+3. In AWS Settings, open **Manage security and sign-in** → **Register device** → **Authenticator app** → **Show QR code**.
+   Scan it with your phone, type the code, and choose **Assign MFA**.
+4. If you sign in with Google, Apple, GitHub or Amazon, turn on the two-step login there instead.
+5. Add a second device if you can. If you lose all of them, AWS can't give you the account back.
 
 **Set the alarm**
 
-12. Search for **Budgets** at the top, and open **Billing and Cost Management → Budgets**.
-13. **Create budget** → **Use a template (simplified)** → **Monthly cost budget**.
-14. Amount: `5` dollars. Enter your email, then **Create budget**.
-15. Make a second one with the template **Zero spend budget**. It warns you as soon as you spend more than the free limits.
+6. In the [AWS Console](https://console.aws.amazon.com/), search for **Budgets**, and open **Billing and Cost Management →
+   Budgets**.
+7. **Create budget** → **Use a template (simplified)** → **Monthly cost budget**. Amount: `5` dollars. Enter your email,
+   then **Create budget**.
+8. Make a second one with the template **Zero spend budget**. It warns you as soon as you spend more than the free limits.
 
 > A budget only sends an email. It doesn't stop any spending.
 
-📖 **Root user:** the owner of the account, who can do anything, even close it. We use it only for this part.
-**MFA:** a second lock. Someone who steals the password still needs your phone.
+📖 **MFA:** a second lock. Someone who steals the password still needs your phone. **Region:** the place where AWS keeps
+your files.
 
-## Part 2 · Your everyday login (you, about 10 minutes)
-
-The root user is like the only master key to a building: keep it in a safe. For daily work, you make another key.
-
-1. Still signed in as root, search for **IAM** and open it → **Users** → **Create user**.
-2. Name: `portfolio-admin`. Turn on **Provide user access to the AWS Management Console**. Let your password manager make the
-   password.
-3. Permissions: **Attach policies directly** → tick **AdministratorAccess** → **Create user**.
-4. Save the **sign-in URL**, the user name and the password in your password manager.
-5. Sign out of root. Sign in with the new URL and user.
-6. Give this user MFA too: user name (top right) → **Security credentials** → **Assign MFA device**.
-
-📖 **IAM:** the part of AWS that decides who may do what. **Policy:** a list of what someone may do.
-
-## Part 3 · AWS in your terminal
+## Part 2 · AWS in your terminal
 
 1. Install the AWS command line program. Windows will ask for permission:
 
@@ -100,20 +79,20 @@ The root user is like the only master key to a building: keep it in a safe. For 
    aws --version
    ```
 
-3. Choose Oregon as the place where everything is kept:
+3. Choose Ohio as the place where everything is kept:
 
    ```powershell
-   aws configure set region us-west-2
+   aws configure set region us-east-2
    ```
 
-4. Sign in. Your browser opens; choose `portfolio-admin`, **not** root:
+4. Sign in. Your browser opens; choose your project:
 
    ```powershell
    aws login
    ```
 
-5. Check who you are. The last line should end with `user/portfolio-admin`. The number is your account number, so don't
-   share this output:
+5. Check that it worked. It should answer with three lines and no error. They contain your account number, so don't share
+   them:
 
    ```powershell
    aws sts get-caller-identity
@@ -121,11 +100,11 @@ The root user is like the only master key to a building: keep it in a safe. For 
 
 📖 `aws login` gives your computer a pass that ends by itself after at most 12 hours. That's why we need no access key.
 
-## Part 4 · The private bucket
+## Part 3 · The private bucket
 
 **Creates:** one bucket, which is like a private folder on the internet. **Cost:** nothing while it's empty.
 
-Run the commands of parts 4 and 5 in the same terminal, from the project folder. `$bucket` and `$account` are only
+Run the commands of parts 3 and 4 in the same terminal, from the project folder. `$bucket` and `$account` are only
 remembered there.
 
 1. Make a name that nobody else in the world has. The end is random:
@@ -134,10 +113,10 @@ remembered there.
    $bucket = "seattle-permits-etl-" + [guid]::NewGuid().ToString("N").Substring(0, 8); $bucket
    ```
 
-2. Create the bucket in Oregon:
+2. Create the bucket in Ohio:
 
    ```powershell
-   aws s3api create-bucket --bucket $bucket --region us-west-2 --create-bucket-configuration LocationConstraint=us-west-2
+   aws s3api create-bucket --bucket $bucket --region us-east-2 --create-bucket-configuration LocationConstraint=us-east-2
    ```
 
 3. Block every kind of public access. This is already the default, but we make sure:
@@ -158,7 +137,7 @@ remembered there.
    aws s3api get-public-access-block --bucket $bucket
    ```
 
-## Part 5 · Let GitHub in without a password
+## Part 4 · Let GitHub in without a password
 
 **Creates:** one identity provider and one role. **Cost:** free.
 
@@ -241,13 +220,15 @@ aws iam delete-role --role-name seattle-permits-etl-github
 aws iam delete-open-id-connect-provider --open-id-connect-provider-arn "arn:aws:iam::${account}:oidc-provider/token.actions.githubusercontent.com"
 ```
 
-To close the whole account, sign in as root → account name → **Account** → **Close account**.
+To close the whole account: [AWS Settings](https://settings.aws.com) → **Project**. Close the project first, then choose
+**Actions** → **Close management account**.
 
 ## Sources
 
 - AWS: [sign-up options](https://docs.aws.amazon.com/accounts/latest/reference/sign-up-for-aws.html) ·
   [free and paid plans](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/free-tier-plans.html) ·
-  [MFA for the root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-virt-mfa-for-root.html) ·
+  [MFA](https://docs.aws.amazon.com/accounts/latest/reference/register-mfa-devices.html) ·
+  [regions](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html) ·
   [budget templates](https://docs.aws.amazon.com/cost-management/latest/userguide/budget-templates.html) ·
   [`aws login`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html) ·
   [S3 prices](https://aws.amazon.com/s3/pricing/)
