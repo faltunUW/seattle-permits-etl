@@ -391,6 +391,10 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 > **A and B done 2026-12-24:** looked at a real run, and asked where the three computers come from (GitHub lends them,
 > and deletes them after each run). Added `test_help_mentions_the_run_command` from a fill-in-the-blank version.
 > Result: `110 passed`.
+>
+> **C done 2026-12-24, with a hint:** the planted bug was `return 0` instead of `return 0 if report.passed else 1` at the
+> end of `cli.py`. The program printed "PROBLEMS FOUND" but ended with the code for success, and GitHub only looks at
+> the code. The first guess was the correct line in `load`; the broken one was in `run`, further down.
 
 ### Reference quiz: Step 9
 
