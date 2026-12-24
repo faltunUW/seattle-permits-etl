@@ -247,9 +247,13 @@ changed, 3 removed. The merge found exactly those, and no other permit changed.
 
 > Week 1 has permit A. Week 2 has A and a new permit, B. The final table should have both, and 1 should count as added.
 
-**Test result (user):** `1` new permit, and both `A` and `B` in the table. 68 tests pass.
-
 **C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+> **A and B done 2026-12-23:** ran `curate`, and added `test_a_new_permit_is_added_next_to_the_old_one` from a
+> fill-in-the-blank version, after asking what the blanks should be. Result: `68 passed`.
+>
+> **C done 2026-12-23:** the planted bug copied `last_changed` into `first_seen`, so a permit that came back seemed to
+> be first seen a week late. Found by searching the project for `first_seen`, the name in the failing check.
 
 ### Reference quiz: Step 6
 
