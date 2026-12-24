@@ -9,6 +9,7 @@ from pathlib import Path
 from permits_etl import __version__
 from permits_etl.curate import CurateError, curate
 from permits_etl.extract import ExtractError, extract
+from permits_etl.load import LoadError, load
 from permits_etl.spatial import SpatialError, add_spatial
 from permits_etl.stage import StageError, stage
 
@@ -28,6 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("stage", help="clean the newest snapshot: names, dates and numbers")
     commands.add_parser("spatial", help="add map points, neighborhoods and problem flags")
     commands.add_parser("curate", help="merge the newest snapshot into the final table")
+    commands.add_parser("load", help="put the final table in a database and check it with SQL")
     commands.add_parser("run", help="run the whole pipeline")
     return parser
 
@@ -83,6 +85,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"{merge.added:,} added, {merge.updated:,} updated, {merge.deleted:,} deleted")
         print(f"{len(merge.table):,} permits in {curated.path}")
         return 0
+
+    if args.command == "load":
+        try:
+            database = load(args.data_dir)
+        except (ExtractError, StageError, LoadError) as error:
+            print(f"Loading failed: {error}", file=sys.stderr)
+            return 1
+        print(f"{database.rows:,} permits in {database.path}")
+        for check in database.checks:
+            print(f"  {'PASS' if check.passed else 'FAIL'}  {check.question}")
+            if not check.passed:
+                print(f"        {check.name}.sql found {len(check.problems):,}. The first ones:")
+                for row in check.problems[:3]:
+                    print("        " + " | ".join(str(value) for value in row))
+        # A failed check is a failed run, so that a scheduled job stops here.
+        return 0 if database.passed else 1
 
     # Fail loudly until every step exists, so that a scheduled job can never report success
     # without having done the whole job.

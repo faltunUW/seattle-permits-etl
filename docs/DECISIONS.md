@@ -140,3 +140,29 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
   different columns.
 - **Why:** Old data would quietly undo newer updates.
 - **Side effect:** if a later step adds a column, the final table has to be rebuilt from the snapshots.
+
+### D-29 · A check asks for the wrong rows (step 7, 2026-12-23)
+- **Decision:** Each check is one `.sql` file that selects the rows that are wrong. No rows means it passed.
+- **Why:** When a check fails, the answer already shows which permits to look at.
+- **Known problems don't fail a check** if step 5 marked them. Otherwise every run would fail, and we'd stop looking.
+
+### D-30 · The SQL files live inside the package (step 7, 2026-12-23)
+- **Decision:** `src/permits_etl/checks/` instead of the planned `sql/checks/`.
+- **Why:** They're part of the program. This way they're found from any folder, and are included when it's installed.
+
+### D-31 · A failed check fails the run, but the database is kept (step 7, 2026-12-23)
+- **Decision:** `load` ends with exit code 1 if any check fails. The database is saved anyway.
+- **Why:** A scheduled job must stop before it shares bad data, but we need the database to find out what went wrong.
+- **Always rebuilt:** each run starts from an empty database, so nothing old can stay behind. It takes about 3 seconds.
+
+### D-32 · Data older than 8 days fails (step 7, 2026-12-23)
+- **Decision:** The user's idea: check that the data is up to date. We compare today with the city's own update date.
+- **Why 8:** the pipeline will run weekly, and one extra day leaves room for a late run.
+- **Also from the user's prediction:** `load` checks the download's checksums again, so a file that was changed or
+  damaged on our computer stops the run.
+- **Limit:** this can't prove that the city's data is correct, only that it's recent and unchanged since we got it.
+
+### D-33 · DuckDB's own map add-on (step 7, 2026-12-23)
+- **Decision:** Use DuckDB's official `spatial` add-on for `ST_IsValid` and the other map functions.
+- **Catch:** DuckDB downloads it from its website the first time, so the first run on a new computer needs internet.
+- **Limit:** for a point, "valid" says little. So the check also compares each point with its latitude and longitude.

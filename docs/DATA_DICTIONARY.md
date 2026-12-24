@@ -114,3 +114,15 @@ These are only in the final table, `data/curated/permits.parquet`. Every date is
 | `last_changed` | date | The last snapshot in which anything about it changed, including our own neighborhood or flags |
 | `is_deleted_in_source` | yes/no | `true` if the newest snapshot no longer has this permit |
 | `deleted_since` | date | The first snapshot without it. Empty if it's still there |
+
+## The database (step 7)
+
+`data/permits.duckdb` has two tables. `permits` is the final table, with every column above. `snapshot` has one row about
+the newest download:
+
+| Column | Type | Meaning |
+|---|---|---|
+| `snapshot_date` | date | The day we downloaded the data (UTC) |
+| `city_updated_on` | date | The day the city last updated it (UTC) |
+| `checked_on` | date | The day the checks ran (UTC) |
+| `permits_downloaded` | number | How many permits the city sent |

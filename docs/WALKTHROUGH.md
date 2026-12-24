@@ -256,3 +256,64 @@ A last check before saving. The final table must have every old permit plus the 
 
 📖 [pandas: merging and concatenating](https://pandas.pydata.org/docs/user_guide/merging.html) ·
 [pandas: indexing with loc](https://pandas.pydata.org/docs/user_guide/indexing.html)
+
+## Step 7 · DuckDB and SQL checks
+
+**Goal:** put the final table in a database, and let SQL look for problems.
+
+**DuckDB** is a database in one file. There's no server to start and no password. **SQL** is the language for asking a
+database questions.
+
+| File | Job |
+|---|---|
+| `src/permits_etl/load.py` | Builds the database and runs every check |
+| `src/permits_etl/checks/*.sql` | One question per file |
+
+In `load.py`, read `load` first (the whole story), then `run_checks`.
+
+### The six checks
+
+| File | It looks for |
+|---|---|
+| `permit_appears_once` | A permit number that's there twice |
+| `row_count_matches_download` | More or fewer permits than the city sent |
+| `data_is_up_to_date` | Data the city hasn't updated for more than 8 days |
+| `important_columns_are_filled` | A column that's suddenly much emptier than usual |
+| `dates_make_sense` | A date after the download, or before 1901 and not marked |
+| `map_points_are_valid` | A missing or wrong map point |
+
+A check works like a smoke detector: it's silent when all is well. It asks for the **wrong** rows, so an empty answer is
+good news.
+
+### SQL words worth knowing
+
+| Word | Meaning |
+|---|---|
+| `SELECT` | Which columns to show |
+| `FROM` | Which table to look in |
+| `WHERE` | Keep only the rows for which this is true |
+| `GROUP BY` | Make one pile per value |
+| `HAVING` | Like `WHERE`, but for the piles |
+| `count(*)` | How many rows |
+| `<>` | Is different from (Python's `!=`) |
+| `=` | Is the same as (Python's `==`) |
+
+### Lines worth knowing
+
+```sql
+GROUP BY record_id
+HAVING count(*) > 1;
+```
+"Make one pile per permit number, and show only the piles with more than one permit."
+
+```sql
+WHERE checked_on - city_updated_on > 8;
+```
+Subtracting two dates gives a number of days. This keeps the row only if the data is more than 8 days old.
+
+```python
+checks.append(Check(file.stem, question, database.execute(sql).fetchall()))
+```
+`execute` runs the SQL, and `fetchall` brings back every row it found. `file.stem` is the file's name without `.sql`.
+
+📖 [DuckDB: SQL introduction](https://duckdb.org/docs/stable/sql/introduction)

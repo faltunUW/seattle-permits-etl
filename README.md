@@ -12,7 +12,7 @@ creates duplicates.
 ## Build progress
 
 ```
-██████████░░░░░░░░░░  50%   (6 of 12 steps done)
+███████████░░░░░░░░░  55%   (6 of 12 steps done, step 7 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -26,7 +26,7 @@ are finished.
 | 4 | Stage: names, types, IDs, fingerprints | ✅ Done |
 | 5 | Spatial: points, neighborhoods, flags | ✅ Done |
 | 6 | Curate: merge without duplicates | ✅ Done |
-| 7 | DuckDB and SQL checks | ⬜ |
+| 7 | DuckDB and SQL checks | 🔨 Built; test and bug hunt to do |
 | 8 | One command, quality report and map | ⬜ |
 | 9 | CI on GitHub Actions | ⬜ |
 | 10 | AWS: S3 storage and keyless login | ⬜ |
@@ -59,6 +59,7 @@ uv run python -m permits_etl extract  # download today's data (about 30 seconds,
 uv run python -m permits_etl stage    # clean it: names, dates and numbers (about 7 seconds)
 uv run python -m permits_etl spatial  # add map points, neighborhoods and problem flags (about 4 seconds)
 uv run python -m permits_etl curate   # merge it into the final table (about 1 second)
+uv run python -m permits_etl load     # put it in a database and check it with SQL (about 3 seconds)
 uv run python -m pytest               # run the tests
 uv run ruff check .                   # lint
 uv run ruff format .                  # format

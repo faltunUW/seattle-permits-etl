@@ -267,3 +267,40 @@ changed, 3 removed. The merge found exactly those, and no other permit changed.
    - It would replace newer values with old ones, and nobody would notice.
 5. **Explain this line:** `vanished = old.index[~old.index.isin(new.index)]`
    - `~` means "not". It gives the permit numbers that are in the old table but not in the new snapshot.
+
+## 2026-12-23 · Step 7: DuckDB and SQL checks
+
+**Prediction (user):** check that the data comes from a trustworthy source, that it's up to date, and who has access to
+it, so that nothing is broken or fake.
+
+**How it compared:** "up to date" became a check of its own. "Nobody changed it" is covered by the checksums, which are
+now checked again here. Access comes in the AWS steps. Added: four checks on the data itself, and one on the row count.
+
+**What was built:** `permits-etl load`, which makes `data/permits.duckdb`, 6 SQL checks and 25 test cases.
+
+**Result:** all 6 checks pass on 195,011 permits, in about 3 seconds. To see that they can also fail, copies of the real
+data were spoiled on purpose: a lost permit, repeated permits, emptied dates, future dates, swapped map points, old data.
+Each time, exactly the right check failed.
+
+### Hands-on: Step 7
+
+**A. Run it yourself.** `uv run python -m permits_etl load`
+
+**B. Write one test** in `tests/test_load.py`:
+
+> The city last updated the data a month ago. Only the "up to date" check should fail.
+
+**C. Bug hunt.** Claude breaks one line on this computer only; find it with the tests.
+
+### Reference quiz: Step 7
+
+1. **Why does a check select the wrong rows, and not the right ones?**
+   - No rows means it passed. If it fails, the rows show where to look.
+2. **What's the difference between `WHERE` and `HAVING`?**
+   - `WHERE` filters rows. `HAVING` filters groups, after they're counted.
+3. **Why doesn't a 1900 date fail the check?**
+   - Step 5 already marked it. A check that always fails gets ignored.
+4. **Why save the database if a check failed?**
+   - To look for the reason. The run still ends as failed, so a scheduled job stops.
+5. **Explain this line:** `HAVING count(*) > 1`
+   - It keeps only the groups with more than one row. Grouped by permit number, those are the repeated permits.
