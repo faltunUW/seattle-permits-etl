@@ -208,8 +208,8 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 
 ### D-40 · Real AWS, with two spending alarms (step 10, 2026-12-24)
 - **Decision:** Use a real AWS account. The user accepts a cost of about a cent a month.
-- **The plan:** the paid plan was clicked by mistake during the sign-up. Which plan the account ended up on is still to be
-  checked. Our files cost less than a cent a month either way. The free plan would close the account after 6 months.
+- **The plan:** the free plan. The paid plan was clicked by mistake during the sign-up, but AWS shows "Free plan status"
+  with $100 in credits. It can't charge the card. It closes the account after 6 months, unless we upgrade before that.
 - **To limit the risk:** a budget alert at $5 and one for any spending above the free limits, MFA, and no access keys.
 
 ### D-41 · No access keys, not even on our own computer (step 10, 2026-12-24)
