@@ -61,6 +61,7 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
   one, and git shows `\ No newline at end of file` when it's missing.
 - **Fix:** `uv run ruff format .`
 - **Prevent:** run `uv run ruff format .` after pasting code, or turn on "Insert Final Newline" in VS Code.
+- **Again:** 2026-12-29, step 10. This time it was already pushed, and it made the check at GitHub fail.
 
 ### E-003 · Pytest `PermissionError` on its temporary folder
 - **Date / who:** 2026-12-22 · Claude · Step 3

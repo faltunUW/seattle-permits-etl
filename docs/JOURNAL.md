@@ -409,7 +409,7 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 5. **Explain this line:** `fail-fast: false`
    - If one computer fails, the others still finish, so we see every problem at once.
 
-## 2026-12-24 to 2026-12-29 · Step 10: AWS storage and keyless login (in progress)
+## 2026-12-24 to 2026-12-29 · Step 10: AWS storage and keyless login
 
 **Prediction (user):** skipped, to finish the project on 2026-12-29.
 
@@ -420,7 +420,8 @@ first. That found one mistake before the user could hit it (E-010).
 **The real account, done by the user on 2026-12-29:** two-step login, two spending alarms, the AWS program, `aws login`, the
 private bucket with its 90-day rule, GitHub's identity provider and role, and two secrets at GitHub.
 
-**Result:** `120 passed` on GitHub's three computers. The real bucket is still to be tried (A).
+**Result:** `120 passed` on GitHub's three computers. The first runs with the real bucket
+worked too: 195,088 permits.
 
 ### Hands-on: Step 10
 
@@ -430,7 +431,16 @@ private bucket with its 90-day rule, GitHub's identity provider and role, and tw
 
 > `run --target s3` without a bucket name should end with exit code 1, and the error should mention `AWS_BUCKET`.
 
-**C. Bug hunt.**
+**C. Bug hunt.** Claude breaks one line of `storage.py` in a practice copy; find it with the tests.
+
+> **A done 2026-12-29:** ran it twice with the real bucket. The second run found today's snapshot already there, and changed
+> nothing: 195,088 permits both times, and every check passed. `cloud` counted the same number inside the bucket.
+>
+> **B done 2026-12-29:** added `test_s3_without_a_bucket_name_gives_a_clear_error` from a fill-in-the-blank version. Result:
+> `121 passed`. GitHub's check then failed because of a missing line break at the end of the file (E-002 again).
+>
+> **C done 2026-12-29, with step-by-step help:** the planted bug was `!=` instead of `==` in `_has`. The code found the right
+> file in the bucket, but said "that's not it", so nothing was downloaded.
 
 ### Reference quiz: Step 10
 
