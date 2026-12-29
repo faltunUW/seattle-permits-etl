@@ -18,6 +18,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-009](#e-009--a-random-test-fails-with-no-files-found) | `No files found that match the pattern` · `.pytest_tmp` | pytest | 8 |
 | [E-010](#e-010--aws-unknown-options) | `Unknown options: BlockPublicPolicy=true` | PowerShell | 10 |
 | [E-011](#e-011--a-test-passes-alone-but-fails-together-with-the-others) | A test passes alone, but fails with the others | the tests | 10 |
+| [E-012](#e-012--the-roles-id-is-visible-in-the-public-log) | `Authenticated as assumedRoleId` | GitHub Actions / AWS | 11 |
 
 ## How to follow a failing test to the bug
 
@@ -149,3 +150,11 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
 - **Cause:** the pretend AWS (moto) remembers its files as long as pytest runs, so a test found files from an earlier one.
 - **Fix:** empty it before every test, with a request to `/moto-api/reset`.
 - **Prevent:** every test must start clean. If a test only fails in company, look for something that the tests share.
+
+### E-012 · The role's ID is visible in the public log
+- **Date / who:** 2026-12-29 · Claude · Step 11
+- **Symptom:** the log of the first weekly run says `Authenticated as assumedRoleId AROA...`. The run itself was fine.
+- **Layer:** the login step from AWS. `mask-aws-account-id` hides only the account number, not this ID.
+- **Cause:** the step prints the ID on purpose. The account number can be worked out from it.
+- **Fix:** save the ID as the secret `AWS_ROLE_ID`, and hide it with `::add-mask::` before the login step.
+- **Prevent:** read the whole log of a new workflow once, as a stranger would.

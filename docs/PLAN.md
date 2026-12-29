@@ -196,21 +196,21 @@ The PDF's 5 steps map onto these 12 build steps:
 
 From the PDF, plus the cloud layer:
 
-- [ ] **Idempotent:** rerunning on the same snapshot changes nothing and creates no duplicate records. A test proves it.
-- [ ] **Every row accounted for:**
+- [x] **Idempotent:** rerunning on the same snapshot changes nothing and creates no duplicate records. A test proves it.
+- [x] **Every row accounted for:**
   - raw count = curated count + documented exclusions (expected to be 0, because rows are flagged, not deleted)
   - each flag is counted in the QA report
-- [ ] **SQL counts match the exported files.**
-- [ ] Raw snapshots are byte-identical to what was downloaded (checksums in the manifest).
-- [ ] One documented command reruns everything and writes the QA report.
-- [ ] Tests pass locally and in CI.
-- [ ] Data dictionary, pipeline diagram and SQL checks are in the repo.
-- [ ] **Cloud:**
+- [x] **SQL counts match the exported files.**
+- [x] Raw snapshots are byte-identical to what was downloaded (checksums in the manifest).
+- [x] One documented command reruns everything and writes the QA report.
+- [x] Tests pass locally and in CI.
+- [x] Data dictionary, pipeline diagram and SQL checks are in the repo.
+- [x] **Cloud:**
   - The weekly job has run successfully at least once, using OIDC with no stored keys.
   - The bucket is private.
   - The IAM policy is limited to one bucket and is documented.
   - `--target local` still works with no AWS at all.
-- [ ] `README`, `DECISIONS.md`, `JOURNAL.md`, `WALKTHROUGH.md` and `TROUBLESHOOTING.md` are complete.
+- [x] `README`, `DECISIONS.md`, `JOURNAL.md`, `WALKTHROUGH.md` and `TROUBLESHOOTING.md` are complete.
 
 ---
 
@@ -237,7 +237,7 @@ From the PDF, plus the cloud layer:
 ├── docs/
 │   ├── PLAN.md  DECISIONS.md  JOURNAL.md  WALKTHROUGH.md  TROUBLESHOOTING.md
 │   ├── SOURCE.md  DATA_DICTIONARY.md  AWS_SETUP.md  pipeline.md (diagram)
-└── .github/workflows/    # ci.yml, scheduled-run.yml
+└── .github/workflows/    # ci.yml, weekly.yml
 ```
 
 ---

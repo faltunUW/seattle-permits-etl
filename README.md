@@ -9,12 +9,26 @@ missing dates and missing coordinates. This pipeline downloads a dated copy, cle
 neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
 creates duplicates.
 
-> **Status:** the full pipeline works on your own computer with one command. It can also keep its files in a private AWS bucket. The weekly run is being built.
+> **Status:** complete. It runs by itself every Monday at GitHub, and keeps its files in a private AWS bucket. It also runs
+> fully on your own computer with one command, and needs no AWS account for that.
+
+## What it shows
+
+| Skill | In this project |
+|---|---|
+| Data engineering | Raw, staging and curated layers. Weekly merges that never repeat a permit, and keep the ones that vanish |
+| Geospatial | Map points, a spatial join with 94 neighborhoods, a density map, GeoParquet |
+| Data quality | 9 problem flags, 6 SQL checks, and a report that accounts for every permit |
+| Cloud | Private S3 bucket, a role with the fewest possible rights, and login without any stored password (OIDC) |
+| Automation | Every push is tested on Linux and Windows. A weekly run publishes only data that passed every check |
+
+**Result on 2026-12-29:** 195,088 permits, every check passed, and 38 seconds on an
+empty computer at GitHub (it reused that day's download).
 
 ## Build progress
 
 ```
-█████████████████░░░  88%   (10 of 12 steps done, step 11 in progress)
+███████████████████░  97%   (11 of 12 steps done, last checks left)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -32,8 +46,8 @@ are finished.
 | 8 | One command, quality report and map | ✅ Done |
 | 9 | CI on GitHub Actions | ✅ Done |
 | 10 | AWS: S3 storage and keyless login | ✅ Done |
-| 11 | Weekly scheduled run | 🔨 Built. First run left |
-| 12 | Wrap-up | ⬜ |
+| 11 | Weekly scheduled run | ✅ Done |
+| 12 | Wrap-up | 🔨 Last checks |
 
 ## The map
 
@@ -55,7 +69,7 @@ flowchart LR
 ```
 
 A [detailed flow chart](docs/pipeline.md) shows every step, including the private AWS S3 bucket. The pipeline also runs fully
-on your own computer, with no AWS account. A weekly GitHub Actions job will run the same command.
+on your own computer, with no AWS account. Every week, a [GitHub Actions job](.github/workflows/weekly.yml) runs the same command.
 
 ## Development
 

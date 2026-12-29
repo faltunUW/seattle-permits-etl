@@ -38,6 +38,15 @@ jobs:
       - name: Install the exact packages from uv.lock
         run: uv sync --locked --no-dev
 
+      # The login step prints the role's ID in the public log, and an account number can be worked
+      # out from it. So tell GitHub to show *** instead, and stop if we don't know the ID.
+      - name: Hide the ID of the role
+        run: |
+          test -n "$ROLE_ID" || { echo "The secret AWS_ROLE_ID is missing."; exit 1; }
+          echo "::add-mask::$ROLE_ID"
+        env:
+          ROLE_ID: ${{ secrets.AWS_ROLE_ID }}
+
       # Shows the badge to AWS and gets a pass for one hour. There's no password anywhere.
       - name: Log in to AWS
         uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3

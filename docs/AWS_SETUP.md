@@ -190,6 +190,13 @@ and hands out a pass that works for one hour and opens one door. No password is 
    gh secret set AWS_BUCKET --body $bucket
    ```
 
+   The role also has an internal ID, and an account number can be worked out from it. The weekly run needs to know it, to
+   hide it in the logs:
+
+   ```powershell
+   gh secret set AWS_ROLE_ID --body (aws iam get-role --role-name seattle-permits-etl-github --query Role.RoleId --output text)
+   ```
+
 ## Part 5 · Use it
 
 **Creates:** about 35 MB of files in the bucket. **Cost:** less than a cent a month.

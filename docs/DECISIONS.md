@@ -255,3 +255,8 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
   allows 8 days.
 - **No package cache:** this job can write to AWS, so it doesn't reuse files that another job has saved.
 - **Catch:** GitHub pauses the schedule after 60 days without activity in the repository.
+
+### D-49 · The role's ID is hidden in the logs too (step 11, 2026-12-29)
+- **Decision:** a third secret, `AWS_ROLE_ID`. The weekly run stops if it's missing.
+- **Why:** AWS's login step prints this ID, and the logs are public. It isn't a password, but the account number can be
+  worked out from it, and we keep that out of the repository (D-43).

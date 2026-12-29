@@ -457,13 +457,17 @@ worked too: 195,088 permits.
    - Both must be true: we're using a bucket, and every check passed. With `run --target local`, `bucket` is `None`, which
      counts as false.
 
-## 2026-12-29 · Step 11: Weekly run (in progress)
+## 2026-12-29 · Step 11: Weekly run
 
 **What was built:** `.github/workflows/weekly.yml`. It logs in without a password, runs the pipeline, and keeps the report.
 
 ### Hands-on: Step 11
 
 **A. Start it once by hand:** Actions → **Weekly run** → **Run workflow**. Then open the run and read the report.
+
+> **A done 2026-12-29:** passed on the first run, in 38 seconds. It got the table from the bucket, all 195,088 permits went
+> through every step, every check passed, and the table was saved again. The log showed the role's ID, which is now hidden
+> (E-012).
 
 ### Reference quiz: Step 11
 
@@ -478,3 +482,19 @@ worked too: 195,088 permits.
 5. **Explain this line:** `role-to-assume: ${{ secrets.AWS_ROLE_ARN }}`
    - It says which role (which set of permissions) the job asks AWS for. The name comes from GitHub's secrets, so it's
      hidden in the public logs.
+
+## 2026-12-29 · Step 12: Wrap-up
+
+**What was built:** the final README, the [flow chart](pipeline.md), and a check of the whole project against
+[`PLAN.md`](PLAN.md) §6. The interview notes are private and aren't on GitHub.
+
+### Reference quiz: the whole project
+
+1. **What does the pipeline do, in one sentence?**
+   - Every week, it downloads Seattle's building permits, cleans and maps them, checks them, and keeps the result in AWS.
+2. **What does "idempotent" mean, and how do we know that ours is?**
+   - Running it again changes nothing. A test proves it, and so did the three runs on 2026-12-29: 195,088 permits each time.
+3. **Why mark bad data and not delete it?**
+   - Everyone can decide for themselves, and no permit disappears without a trace.
+4. **What's the weakest point?**
+   - The city's website. If it changes its columns, the run stops with a clear message, and the last good table stays.
