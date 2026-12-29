@@ -419,3 +419,69 @@ do this too, just like our own `permits-etl`.
 
 📖 [GitHub Actions: workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax) ·
 [uv: using uv in GitHub Actions](https://docs.astral.sh/uv/guides/integration/github/)
+
+## Step 10 · AWS storage
+
+**Goal:** keep the files in a private place online, so that a computer that starts empty can continue where the last one
+stopped. A picture of the whole system: [`pipeline.md`](pipeline.md).
+
+### Why do we need it?
+
+Think of a rented desk that's cleared every evening. If you want to continue tomorrow, you need a locker. GitHub's
+computers are the desk, and the S3 bucket is the locker.
+
+### What's new
+
+| File | Job |
+|---|---|
+| `src/permits_etl/storage.py` | Everything that talks to the bucket |
+| `src/permits_etl/run.py` | Three more steps when there's a bucket: fetch, upload raw, upload table |
+| `src/permits_etl/cli.py` | Two new things to type: `run --target s3` and `cloud` |
+| `tests/test_storage.py` | Tests with a pretend AWS, so they never touch the real one |
+
+### What a `Bucket` can do
+
+| Function | In plain words |
+|---|---|
+| `fetch` | Take last week's table out of the locker |
+| `upload_snapshot` | Put today's download in the locker, and never replace it |
+| `upload_table` | Swap the old table for the new one |
+| `query` | Count the permits in the locker without taking the file home |
+
+### Lines worth knowing
+
+```python
+do = partial(_do, S3_STEPS if bucket else STEPS)
+```
+`partial` makes a shorter version of a function with one answer already filled in. Here: which list of steps we're doing.
+
+```python
+if bucket and report.passed:
+    do("upload table", lambda: bucket.upload_table(data_dir))
+```
+Only a table that passed every check goes online. Otherwise, last week's good table stays there.
+
+```python
+# The manifest goes last. If it's in the bucket, then so is everything it lists.
+```
+If the internet stops halfway, there's no manifest, and the next run knows that it must upload again.
+
+```python
+partial.replace(path)
+```
+A download goes to a temporary name first. The real file is only replaced when the new one is complete. (Here `partial` is
+just the name of that temporary file.)
+
+```python
+name = os.environ.get("AWS_BUCKET", "").strip()
+```
+Reads the bucket's name from an **environment variable**: a note that the terminal keeps for its programs. So the name is
+never in the code, which is public.
+
+### Where's the password?
+
+There isn't one. `boto3`, Amazon's Python library, finds the pass that `aws login` left on your computer. At GitHub, it will
+find the one-hour pass from OIDC. The code is the same for both.
+
+📖 [boto3: S3](https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html) ·
+[DuckDB: reading from S3](https://duckdb.org/docs/current/core_extensions/httpfs/s3api)

@@ -233,3 +233,18 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 - **Why:** AWS chooses the region for this kind of account. The storage prices are the same as in Oregon, and a weekly job
   doesn't notice the distance.
 - **What gets simpler:** there's no root user to lock away, and no separate everyday login to make.
+
+### D-45 · The bucket is the main copy (step 10, 2026-12-29)
+- **Decision:** `run --target s3` starts by getting the table from the bucket, and it replaces the one on the computer. If
+  the bucket is still empty, the table on the computer becomes the first one in the bucket.
+- **Why:** GitHub's computers start empty. With two main copies, nobody would know which one is right.
+- **Rejected:** comparing the two and merging them. That's a lot of code for something that rarely happens.
+
+### D-46 · Only a table that passed every check goes online (step 10, 2026-12-29)
+- **Decision:** the download is uploaded right away. The final table is uploaded at the end, and only if every check passed.
+- **Why:** whoever reads the bucket always finds a good table. The download is still there, to find out what went wrong.
+- **Catch:** if the city's data has a real problem for weeks, the table online gets old until we look at it.
+
+### D-47 · Tests use a pretend AWS (step 10, 2026-12-29)
+- **Decision:** `moto` runs a small pretend S3 on the same computer. The tests use pretend logins.
+- **Why:** the tests are free, work without an account, and can't damage the real files. The real AWS is tried by hand once.

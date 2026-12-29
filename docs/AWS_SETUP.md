@@ -190,7 +190,29 @@ and hands out a pass that works for one hour and opens one door. No password is 
    gh secret set AWS_BUCKET --body $bucket
    ```
 
-### What the role may and may not do
+## Part 5 · Use it
+
+**Creates:** about 35 MB of files in the bucket. **Cost:** less than a cent a month.
+
+1. Tell the pipeline which bucket to use. This is only remembered in this terminal. `aws s3 ls` shows the name again:
+
+   ```powershell
+   $env:AWS_BUCKET = $bucket
+   ```
+
+2. Run everything, and keep the files in the bucket too:
+
+   ```powershell
+   uv run python -m permits_etl run --target s3
+   ```
+
+3. Ask the table in the bucket how many permits it has:
+
+   ```powershell
+   uv run python -m permits_etl cloud
+   ```
+
+## What the role may and may not do
 
 | May | May not |
 |---|---|

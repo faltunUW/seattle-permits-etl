@@ -409,8 +409,40 @@ change also fixed most negative day counts, from 1,560 permits to 109.
 5. **Explain this line:** `fail-fast: false`
    - If one computer fails, the others still finish, so we see every problem at once.
 
-## 2026-12-24 · Step 10: AWS storage and keyless login (in progress)
+## 2026-12-24 to 2026-12-29 · Step 10: AWS storage and keyless login (in progress)
 
-**Built so far:** [`AWS_SETUP.md`](AWS_SETUP.md) and the rule files in `aws/`. The commands were tried against a pretend
-AWS (moto) on this computer. That found one mistake before the user could hit it (E-010). Still to do: the real account,
-the bucket, the role, and the upload code.
+**Prediction (user):** skipped, to finish the project on 2026-12-29.
+
+**What was built:** [`AWS_SETUP.md`](AWS_SETUP.md), the rule files in `aws/`, `storage.py`, `run --target s3`, the `cloud`
+command, and a [flow chart of the whole system](pipeline.md). The AWS commands were tried against a pretend AWS (moto)
+first. That found one mistake before the user could hit it (E-010).
+
+**The real account, done by the user on 2026-12-29:** two-step login, two spending alarms, the AWS program, `aws login`, the
+private bucket with its 90-day rule, GitHub's identity provider and role, and two secrets at GitHub.
+
+**Result:** `120 passed` on GitHub's three computers. The real bucket is still to be tried (A).
+
+### Hands-on: Step 10
+
+**A. Run it with the real bucket**, then ask the bucket how many permits it has.
+
+**B. Write one test** in `tests/test_cli.py`:
+
+> `run --target s3` without a bucket name should end with exit code 1, and the error should mention `AWS_BUCKET`.
+
+**C. Bug hunt.**
+
+### Reference quiz: Step 10
+
+1. **Why does the pipeline need a bucket at all?**
+   - GitHub's computers are empty at every start. Without last week's table, every permit would look new.
+2. **Why is the manifest uploaded last?**
+   - It works like a "finished" stamp. If the upload stops halfway, the stamp is missing, and the next run tries again.
+3. **What happens in the bucket when a check fails?**
+   - The new download is saved, but the final table stays as it was. Readers never get a table with known problems.
+4. **How does GitHub get in without a password?**
+   - It shows a signed badge (OIDC). AWS checks that it's from the `main` branch of this repository, and lends a one-hour
+     pass that can't delete anything.
+5. **Explain this line:** `if bucket and report.passed:`
+   - Both must be true: we're using a bucket, and every check passed. With `run --target local`, `bucket` is `None`, which
+     counts as false.

@@ -9,12 +9,12 @@ missing dates and missing coordinates. This pipeline downloads a dated copy, cle
 neighborhood, flags every problem instead of hiding it, and checks the result with SQL. Running it twice never
 creates duplicates.
 
-> **Status:** the full pipeline works on your own computer with one command. The AWS storage and the weekly run are being built.
+> **Status:** the full pipeline works on your own computer with one command. It can also keep its files in a private AWS bucket. The weekly run is being built.
 
 ## Build progress
 
 ```
-███████████████░░░░░  76%   (9 of 12 steps done, step 10 in progress)
+████████████████░░░░  80%   (9 of 12 steps done, step 10 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -31,7 +31,7 @@ are finished.
 | 7 | DuckDB and SQL checks | ✅ Done |
 | 8 | One command, quality report and map | ✅ Done |
 | 9 | CI on GitHub Actions | ✅ Done |
-| 10 | AWS: S3 storage and keyless login | 🔨 [Setup guide](docs/AWS_SETUP.md) written |
+| 10 | AWS: S3 storage and keyless login | 🔨 Built and set up. Hands-on tasks left |
 | 11 | Weekly scheduled run | ⬜ |
 | 12 | Wrap-up | ⬜ |
 
@@ -41,7 +41,7 @@ are finished.
 
 Downtown has by far the most permits for its size. Made by the pipeline from the 2026-12-24 data.
 
-## How it will work
+## How it works
 
 ```mermaid
 flowchart LR
@@ -54,8 +54,8 @@ flowchart LR
     F --> G[Quality report and map]
 ```
 
-A weekly GitHub Actions job will run the same pipeline and keep its files in a private AWS S3 bucket. The pipeline
-will also run fully on your own computer, with no AWS account.
+A [detailed flow chart](docs/pipeline.md) shows every step, including the private AWS S3 bucket. The pipeline also runs fully
+on your own computer, with no AWS account. A weekly GitHub Actions job will run the same command.
 
 ## Development
 
@@ -75,6 +75,8 @@ uv run python -m permits_etl stage    # clean it: names, dates and numbers (abou
 uv run python -m permits_etl spatial  # add map points, neighborhoods and problem flags (about 4 seconds)
 uv run python -m permits_etl curate   # merge it into the final table (about 1 second)
 uv run python -m permits_etl load     # put it in a database and check it with SQL (about 3 seconds)
+uv run python -m permits_etl run --target s3  # do everything, and keep the files in AWS too
+uv run python -m permits_etl cloud    # ask the table in AWS how many permits it has
 uv run python -m pytest               # run the tests
 uv run ruff check .                   # lint
 uv run ruff format .                  # format

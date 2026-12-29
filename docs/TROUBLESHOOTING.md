@@ -17,6 +17,7 @@ Older ones are in [pyography's log](https://github.com/faltunUW/pyography/blob/m
 | [E-008](#e-008--ruff-ruf007-prefer-itertoolspairwise) | `RUF007 Prefer itertools.pairwise()` | ruff | 8 |
 | [E-009](#e-009--a-random-test-fails-with-no-files-found) | `No files found that match the pattern` · `.pytest_tmp` | pytest | 8 |
 | [E-010](#e-010--aws-unknown-options) | `Unknown options: BlockPublicPolicy=true` | PowerShell | 10 |
+| [E-011](#e-011--a-test-passes-alone-but-fails-together-with-the-others) | A test passes alone, but fails with the others | the tests | 10 |
 
 ## How to follow a failing test to the bug
 
@@ -139,3 +140,11 @@ In VS Code, hold Ctrl and click a function's name to jump to it. `WALKTHROUGH.md
 - **Cause:** in PowerShell, a comma makes a list. `a=true,b=true` was cut into separate pieces.
 - **Fix:** put the whole value in double quotes: `"a=true,b=true"`.
 - **Prevent:** quote every value that contains a comma. AWS's own examples are written for Linux, where it isn't needed.
+
+### E-011 · A test passes alone, but fails together with the others
+- **Date / who:** 2026-12-29 · Claude · Step 10
+- **Symptom:** two tests in `test_storage.py` fail in the full run. With `-k` to run only those two, they pass.
+- **Layer:** the tests. The code was fine.
+- **Cause:** the pretend AWS (moto) remembers its files as long as pytest runs, so a test found files from an earlier one.
+- **Fix:** empty it before every test, with a request to `/moto-api/reset`.
+- **Prevent:** every test must start clean. If a test only fails in company, look for something that the tests share.

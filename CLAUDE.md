@@ -24,6 +24,8 @@ This folder is Project 2 of the user's 12-project geospatial and AI industry por
   - **✅ Done when:** the expected result, plus what to reply.
 
   Keep it short and well structured, with no walls of text. Never just give orders.
+- **Describe the work (set 2026-12-29).** Explain what we're doing, the code and each step in plain words, so the user can
+  understand it. Keep the flow chart in `docs/pipeline.md` up to date.
 - **Progress bar.** `README.md` → "Build progress" is the single source of percent complete.
   - There are 12 equal steps of about 8.3% each.
   - Partial credit inside a step: build ~60%, user's tests ~20%, bug hunt ~20%.
