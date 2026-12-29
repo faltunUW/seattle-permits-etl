@@ -485,3 +485,40 @@ find the one-hour pass from OIDC. The code is the same for both.
 
 📖 [boto3: S3](https://docs.aws.amazon.com/boto3/latest/guide/s3-uploading-files.html) ·
 [DuckDB: reading from S3](https://duckdb.org/docs/current/core_extensions/httpfs/s3api)
+
+## Step 11 · The weekly run
+
+**Goal:** the data stays up to date without anyone typing a command. The whole step is one file,
+`.github/workflows/weekly.yml`.
+
+### What happens every Monday
+
+1. GitHub starts a new, empty computer, and gets the code and the packages.
+2. **Log in to AWS:** GitHub shows its badge, and AWS lends a pass for one hour.
+3. **Run the pipeline:** the same command as on your own computer.
+4. The report appears on the page of the run, and stays there as a download for 90 days.
+
+### Lines worth knowing
+
+```yaml
+- cron: "23 13 * * 1"
+```
+Minute 23, hour 13, any day of the month, any month, on day 1 of the week (Monday). The time is in UTC. An odd minute is
+less busy than a full hour, when many jobs start at once.
+
+```yaml
+id-token: write
+```
+The job may ask GitHub for its signed badge. In spite of the word "write", it can't change anything in the repository.
+
+```yaml
+if: ${{ !cancelled() }}
+```
+Normally, a failed step skips the ones after it. This one runs anyway, because a report about a problem is the most useful.
+
+### If something goes wrong
+
+GitHub emails you when a scheduled run fails. The bucket keeps the last good table. In a public repository, GitHub also
+pauses the schedule after 60 days without any activity: open the **Actions** page and click **Enable workflow**.
+
+📖 [Events: schedule](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)

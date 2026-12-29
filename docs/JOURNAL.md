@@ -456,3 +456,25 @@ worked too: 195,088 permits.
 5. **Explain this line:** `if bucket and report.passed:`
    - Both must be true: we're using a bucket, and every check passed. With `run --target local`, `bucket` is `None`, which
      counts as false.
+
+## 2026-12-29 · Step 11: Weekly run (in progress)
+
+**What was built:** `.github/workflows/weekly.yml`. It logs in without a password, runs the pipeline, and keeps the report.
+
+### Hands-on: Step 11
+
+**A. Start it once by hand:** Actions → **Weekly run** → **Run workflow**. Then open the run and read the report.
+
+### Reference quiz: Step 11
+
+1. **Why start it by hand if it runs every week?**
+   - To see today that it works, instead of finding a mistake next Monday.
+2. **How does the job know which permits are new?**
+   - It starts by getting last week's table from the bucket.
+3. **Why does the report appear even when a check fails?**
+   - That's when we need it. `!cancelled()` runs the step after a failure too.
+4. **Why may only one run at a time change the bucket?**
+   - Both would start from the same old table, and the slower one would overwrite the other's work.
+5. **Explain this line:** `role-to-assume: ${{ secrets.AWS_ROLE_ARN }}`
+   - It says which role (which set of permissions) the job asks AWS for. The name comes from GitHub's secrets, so it's
+     hidden in the public logs.

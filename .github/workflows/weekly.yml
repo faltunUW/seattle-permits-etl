@@ -1,0 +1,66 @@
+# The weekly run: do the whole job on a new computer at GitHub, and keep the files in AWS.
+# Docs: https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+name: Weekly run
+
+on:
+  schedule:
+    - cron: "23 13 * * 1" # Mondays at 13:23 UTC, which is early morning in Seattle
+  workflow_dispatch: # adds a "Run workflow" button on the Actions page
+
+permissions:
+  contents: read
+  id-token: write # lets this job ask GitHub for its signed badge (OIDC). It can't change the code.
+
+# Never let two runs change the bucket at the same time. A second one waits.
+concurrency:
+  group: weekly-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    name: Download, check and save
+    if: github.ref == 'refs/heads/main' # AWS refuses every other branch anyway
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.13"
+          enable-cache: false # this job can write to AWS, so it only uses fresh downloads
+
+      - name: Install the exact packages from uv.lock
+        run: uv sync --locked --no-dev
+
+      # Shows the badge to AWS and gets a pass for one hour. There's no password anywhere.
+      - name: Log in to AWS
+        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: us-east-2
+          mask-aws-account-id: true
+
+      - name: Run the pipeline
+        run: uv run --no-sync python -m permits_etl run --target s3
+        env:
+          AWS_BUCKET: ${{ secrets.AWS_BUCKET }}
+
+      # A failed check makes the step above fail. That's when the report matters most.
+      - name: Show the report on the page of this run
+        if: ${{ !cancelled() && hashFiles('data/report/quality_report.md') != '' }}
+        run: cat data/report/quality_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the report and the map as a download
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-report
+          path: data/report/
+          if-no-files-found: ignore
+          retention-days: 90

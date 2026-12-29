@@ -14,7 +14,7 @@ creates duplicates.
 ## Build progress
 
 ```
-████████████████░░░░  83%   (10 of 12 steps done)
+█████████████████░░░  88%   (10 of 12 steps done, step 11 in progress)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -32,7 +32,7 @@ are finished.
 | 8 | One command, quality report and map | ✅ Done |
 | 9 | CI on GitHub Actions | ✅ Done |
 | 10 | AWS: S3 storage and keyless login | ✅ Done |
-| 11 | Weekly scheduled run | ⬜ |
+| 11 | Weekly scheduled run | 🔨 Built. First run left |
 | 12 | Wrap-up | ⬜ |
 
 ## The map

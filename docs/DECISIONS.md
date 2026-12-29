@@ -248,3 +248,10 @@ What we chose, why, and what we rejected. Newest at the bottom. Q1–Q15 are the
 ### D-47 · Tests use a pretend AWS (step 10, 2026-12-29)
 - **Decision:** `moto` runs a small pretend S3 on the same computer. The tests use pretend logins.
 - **Why:** the tests are free, work without an account, and can't damage the real files. The real AWS is tried by hand once.
+
+### D-48 · The weekly run (step 11, 2026-12-29)
+- **Decision:** Mondays at 13:23 UTC, plus a button to start it by hand. Only on `main`, and never two at the same time.
+- **Why weekly:** the city updates the data every day, but a week is often enough for this project. The freshness check
+  allows 8 days.
+- **No package cache:** this job can write to AWS, so it doesn't reuse files that another job has saved.
+- **Catch:** GitHub pauses the schedule after 60 days without activity in the repository.

@@ -1,13 +1,13 @@
 # How the system works
 
-Read it from top to bottom. Solid boxes work today. The dashed box is step 11, which isn't built yet.
+Read it from top to bottom. The dotted line is what connects one week to the next.
 
 ```mermaid
 flowchart TB
     subgraph START["Who starts it"]
         direction LR
         YOU["You, in the terminal<br/>run --target s3"]
-        JOB["GitHub, every week<br/>(step 11, not built yet)"]
+        JOB["GitHub, every Monday<br/>weekly.yml"]
     end
 
     subgraph CITY["City of Seattle websites"]
@@ -51,9 +51,7 @@ flowchart TB
     classDef code fill:#e4edfb,stroke:#3565a8,color:#1f2933
     classDef cloud fill:#f1e6fa,stroke:#7a4aa5,color:#1f2933
     classDef stop fill:#fbe5e3,stroke:#b2413a,color:#1f2933
-    classDef later fill:#ffffff,stroke:#8a94a0,color:#1f2933,stroke-dasharray:5 4
-    class YOU person
-    class JOB later
+    class YOU,JOB person
     class PERMITS,HOODS city
     class FETCH,EXTRACT,RAWUP,STAGE,SPATIAL,CURATE,LOAD,REPORT,PASSED,TABLEUP code
     class RAW,TABLE cloud
@@ -84,3 +82,4 @@ Without AWS (`run`, or `run --target local`), steps 1, 3 and 9 are skipped, and 
 | The commands you type | `src/permits_etl/cli.py` |
 | The SQL checks | `src/permits_etl/checks/` |
 | Checking the code at GitHub | `.github/workflows/ci.yml` |
+| The weekly run at GitHub | `.github/workflows/weekly.yml` |
