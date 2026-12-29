@@ -222,7 +222,7 @@ def test_the_command_reports_the_result(
     exit_code: int,
 ) -> None:
     city = FakeCity(WEEK_1, permit("A", issueddate=f"{issued}T00:00:00.000"))
-    monkeypatch.setattr(permits_etl.cli, "run", lambda data_dir: run(data_dir, city, WEEK_1))
+    monkeypatch.setattr(permits_etl.cli, "run", lambda data_dir, **_: run(data_dir, city, WEEK_1))
 
     assert permits_etl.cli.main(["--data-dir", str(tmp_path), "run"]) == exit_code
     printed = capsys.readouterr().out
