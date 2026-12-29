@@ -38,3 +38,11 @@ def test_help_mentions_the_run_command(capsys: pytest.CaptureFixture[str]) -> No
         main(["--help"])
     assert stop.value.code == 0
     assert "run" in capsys.readouterr().out
+
+
+def test_s3_without_a_bucket_name_gives_a_clear_error(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("AWS_BUCKET", raising=False)
+    assert main(["run", "--target", "s3"]) == 1
+    assert "Which bucket?" in capsys.readouterr().err
