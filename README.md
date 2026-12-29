@@ -28,7 +28,7 @@ empty computer at GitHub (it reused that day's download).
 ## Build progress
 
 ```
-███████████████████░  97%   (11 of 12 steps done, last checks left)
+████████████████████  100%   (12 of 12 steps done)
 ```
 
 Each of the 12 steps counts equally (about 8.3%). A step counts as done when its code, tests and hands-on tasks
@@ -47,7 +47,7 @@ are finished.
 | 9 | CI on GitHub Actions | ✅ Done |
 | 10 | AWS: S3 storage and keyless login | ✅ Done |
 | 11 | Weekly scheduled run | ✅ Done |
-| 12 | Wrap-up | 🔨 Last checks |
+| 12 | Wrap-up | ✅ Done |
 
 ## The map
 

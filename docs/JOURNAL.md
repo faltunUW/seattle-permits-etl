@@ -488,12 +488,15 @@ worked too: 195,088 permits.
 **What was built:** the final README, the [flow chart](pipeline.md), and a check of the whole project against
 [`PLAN.md`](PLAN.md) §6. The interview notes are private and aren't on GitHub.
 
+**Result:** the second weekly run passed too, and its log shows `***` in place of the role's ID. The old log was deleted.
+All 12 steps are done.
+
 ### Reference quiz: the whole project
 
 1. **What does the pipeline do, in one sentence?**
    - Every week, it downloads Seattle's building permits, cleans and maps them, checks them, and keeps the result in AWS.
 2. **What does "idempotent" mean, and how do we know that ours is?**
-   - Running it again changes nothing. A test proves it, and so did the three runs on 2026-12-29: 195,088 permits each time.
+   - Running it again changes nothing. A test proves it, and so did the four runs on 2026-12-29: 195,088 permits each time.
 3. **Why mark bad data and not delete it?**
    - Everyone can decide for themselves, and no permit disappears without a trace.
 4. **What's the weakest point?**
